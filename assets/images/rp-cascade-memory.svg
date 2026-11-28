@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" aria-label="CASCADE 子池的記憶體帳：宣告 10% 的父池與 4% 加 3% 的子池，general 實際少了 17%（4,861,120 KB），因為子池被再扣一次；實測 v25.4.0-0 單節點，基準 28,594,830 KB。">
+  <style>
+    .title { font: 700 17px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .sub   { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .h     { font: 700 14px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .t     { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .tb    { font: 700 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .tw    { font: 700 13px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #ffffff; }
+    .t2    { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .box1  { fill: #e8f1ff; stroke: #7aa2f7; stroke-width: 1.2; }
+    .box2  { fill: #e7f7ee; stroke: #4aa96c; stroke-width: 1.2; }
+    .box3  { fill: #eef2f8; stroke: #b9c4d4; stroke-width: 1.2; }
+    .bar   { fill: #2563eb; }
+    .lost  { fill: #fde9d7; stroke: #e08a00; stroke-width: 1.2; }
+    .frame { fill: #fbfcfd; stroke: #c9ced6; stroke-width: 1; }
+  </style>
+
+  <rect x="0" y="0" width="820" height="440" fill="#ffffff"/>
+
+  <text class="title" x="20" y="30">CASCADE 子池：宣告 10%，general 實際少了 17%</text>
+  <text class="sub" x="20" y="50">實測 v25.4.0-0 · 單節點 · 6 核 · 池的百分比基準 28,594,830 KB（27.27 GiB）</text>
+
+  <!-- panel 1 -->
+  <text class="h" x="20" y="82">① 你宣告的結構：lab_parent MEMORYSIZE '10%' = 2,859,483 KB</text>
+
+  <rect class="box1" x="20" y="94" width="304" height="64" rx="6"/>
+  <text class="tb" x="172" y="118" text-anchor="middle">lab_etl · 4%</text>
+  <text class="t"  x="172" y="138" text-anchor="middle">1,143,793 KB</text>
+
+  <rect class="box2" x="324" y="94" width="228" height="64" rx="6"/>
+  <text class="tb" x="438" y="118" text-anchor="middle">lab_bi · 3%</text>
+  <text class="t"  x="438" y="138" text-anchor="middle">857,844 KB</text>
+
+  <rect class="box3" x="552" y="94" width="228" height="64" rx="6"/>
+  <text class="tb" x="666" y="118" text-anchor="middle">父池自用 · 3%</text>
+  <text class="t"  x="666" y="138" text-anchor="middle">857,846 KB</text>
+
+  <text class="t2" x="20" y="178">三塊合起來剛好是父池的 10%；子池 4% + 3% 在宣告上「在父池裡面」。</text>
+
+  <!-- panel 2 -->
+  <text class="h" x="20" y="212">② general 的 memory_size_kb 實際變化</text>
+
+  <rect class="bar" x="20" y="222" width="760" height="32" rx="4"/>
+  <text class="tw" x="400" y="243" text-anchor="middle">建立前 25,598,220 KB</text>
+
+  <rect class="bar" x="20" y="272" width="616" height="32" rx="4"/>
+  <text class="tw" x="328" y="293" text-anchor="middle">建立後 20,737,100 KB</text>
+
+  <rect class="lost" x="636" y="272" width="144" height="32" rx="4"/>
+  <text class="tb" x="708" y="293" text-anchor="middle">−4,861,120</text>
+
+  <text class="t2" x="20" y="326">少的 4,861,120 KB = 基準的 17.00%，也就是 10% + 4% + 3%：子池的 7% 被再扣一次。</text>
+  <text class="t2" x="20" y="346">父池自己的 memory_size_kb 沒有變（仍是 2,859,483 KB）。</text>
+
+  <!-- note -->
+  <rect class="frame" x="20" y="366" width="760" height="54" rx="8"/>
+  <text class="t" x="34" y="388">規劃時的算法：general 會減少的量 = 父池 + 所有子池，不是只有父池。</text>
+  <text class="t2" x="34" y="408">量測來源：v_monitor.resource_pool_status（建立 lab_parent 10%、lab_etl 4%、lab_bi 3% 之後）</text>
+</svg>
