@@ -43,7 +43,7 @@ Two operational findings matter for on-call: **the pool is bound at connection t
 | Physical memory | 32,969,703,424 bytes (30.71 GiB) |
 | Pool percentage basis | 28,594,830 KB (27.27 GiB, about 88.8% of physical) |
 | Pre-existing pools | 9 (`general`, `tm`, `sysquery`, `recovery`, `refresh`, `blobdata`, `dbd`, `jvm`, `metadata`) |
-| Test objects | `article_lab_rp` schema, 5 pools, 2 users |
+| Test objects | `article_lab_rp` schema, 10 pools (some dropped mid-experiment), 2 users |
 | Cleanup | All dropped; `general` back at 25,598,220 KB |
 
 The percentage basis is derived, not documented: a pool created with `MEMORYSIZE '10%'` reports 2,859,483 KB, so 100% is 28,594,830 KB. That is not physical RAM; it is what Vertica considers allocatable.

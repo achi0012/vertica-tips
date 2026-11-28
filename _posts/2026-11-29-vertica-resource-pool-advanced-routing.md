@@ -49,7 +49,7 @@ AI Keywords: Vertica, resource pool, CASCADE TO, query budget, MAXCONCURRENCY, Q
 | 實體記憶體 | 32,969,703,424 bytes（30.71 GiB） |
 | 池的百分比基準 | 28,594,830 KB（27.27 GiB，約實體記憶體的 88.8%） |
 | 既有池 | 9 個（`general`、`tm`、`sysquery`、`recovery`、`refresh`、`blobdata`、`dbd`、`jvm`、`metadata`） |
-| 測試物件 | `article_lab_rp` schema、5 個自建池、2 個測試使用者 |
+| 測試物件 | `article_lab_rp` schema、10 個自建池（部分中途刪除）、2 個測試使用者 |
 | 清理 | 全部 `DROP`，`general` 回到 25,598,220 KB |
 
 「池的百分比基準」這個數字是推出來的：`MEMORYSIZE '10%'` 建出來的池 `memory_size_kb` 是 2,859,483，反推 100% 就是 28,594,830 KB。它不等於實體記憶體，而是 Vertica 認為可分配的總量。
