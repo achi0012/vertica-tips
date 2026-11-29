@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" font-family="'Noto Sans CJK TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+  <rect width="820" height="460" fill="#0d1117"/>
+  <text x="24" y="34" fill="#e6edf3" font-size="20" font-weight="700">Workload Analyzer 333 條建議怎麼分流</text>
+  <text x="24" y="56" fill="#8b949e" font-size="12">Vertica v25.4.0-0 · testdb 單節點 · 實測值</text>
+
+  <rect x="20" y="80" width="240" height="150" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="36" y="108" fill="#7cb8ff" font-size="15" font-weight="700">ANALYZE_WORKLOAD</text>
+  <text x="36" y="132" fill="#c9d1d9" font-size="13">7 天窗口</text>
+  <text x="36" y="152" fill="#c9d1d9" font-size="13">11,327 條查詢</text>
+  <text x="36" y="172" fill="#c9d1d9" font-size="13">耗時 4.42 s</text>
+  <text x="36" y="204" fill="#f0f6fc" font-size="16" font-weight="700">333 條建議</text>
+
+  <line x1="260" y1="155" x2="376" y2="125" stroke="#484f58" stroke-width="1.5"/>
+  <polygon points="376,125 366,121 368,131" fill="#484f58"/>
+  <line x1="260" y1="155" x2="376" y2="245" stroke="#484f58" stroke-width="1.5"/>
+  <polygon points="376,245 366,241 368,251" fill="#484f58"/>
+  <line x1="260" y1="155" x2="376" y2="365" stroke="#484f58" stroke-width="1.5"/>
+  <polygon points="376,365 366,361 368,371" fill="#484f58"/>
+
+  <rect x="380" y="62" width="420" height="122" rx="8" fill="#161b22" stroke="#f5a623"/>
+  <text x="396" y="88" fill="#f5a623" font-size="15" font-weight="700">projection design · 248 條 · HIGH</text>
+  <text x="396" y="112" fill="#c9d1d9" font-size="13">161 張表只被查 1 次、207 張 ≤5 次</text>
+  <text x="396" y="134" fill="#c9d1d9" font-size="13">只評估查詢 &gt;500 次的 13 張</text>
+  <text x="396" y="156" fill="#c9d1d9" font-size="13">4 個 projection = 3.72x 儲存、COPY +21%</text>
+
+  <rect x="380" y="196" width="420" height="122" rx="8" fill="#161b22" stroke="#5e8675"/>
+  <text x="396" y="222" fill="#7ee2b8" font-size="15" font-weight="700">statistics · 82 條 · MEDIUM</text>
+  <text x="396" y="246" fill="#c9d1d9" font-size="13">先 EXPLAIN 記下估計，再 ANALYZE_STATISTICS</text>
+  <text x="396" y="268" fill="#c9d1d9" font-size="13">只留估計真的變好的（30 萬筆分析 0.06 s）</text>
+  <text x="396" y="290" fill="#c9d1d9" font-size="13">只分析一欄：10K → 50K（實際 2,496）</text>
+
+  <rect x="380" y="330" width="420" height="122" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="396" y="356" fill="#c9d1d9" font-size="15" font-weight="700">partition / resource pool · 3 條</text>
+  <text x="396" y="380" fill="#c9d1d9" font-size="13">5,977 個 partition 中 636 個有多個 ROS</text>
+  <text x="396" y="402" fill="#c9d1d9" font-size="13">只重組那 636 個，不要整表 REORGANIZE</text>
+  <text x="396" y="424" fill="#c9d1d9" font-size="13">資源池建議無參數，先查 resource_rejections</text>
+</svg>
