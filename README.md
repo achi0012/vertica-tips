@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 45 篇中文文章，均有對應英文版。
+目前共 46 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -70,6 +70,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica 安全連線與認證：TLS、LDAP、Kerberos 怎麼選、怎麼組合](/_posts/2026-11-28-vertica-tls-ldap-kerberos-auth.md)
 - [Vertica 資源池進階：CASCADE 子池、執行時路由與排隊實測](/_posts/2026-11-29-vertica-resource-pool-advanced-routing.md)
 - [Vertica Workload Analyzer 解讀：它給的三類建議該不該照做](/_posts/2026-11-30-vertica-workload-analyzer.md)
+- [Vertica 25.4 → 26.x 升級 SOP：前置檢查、執行順序與回滾條件](/_posts/2026-12-01-vertica-upgrade-26x-sop.md)
 
 ### English Versions
 
@@ -115,6 +116,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica Secure Connections and Authentication: Choosing and Combining TLS, LDAP, and Kerberos](/_en/2026-11-28-vertica-tls-ldap-kerberos-auth.md)
 - [Advanced Vertica Resource Pools: CASCADE Subpools, Runtime Routing, and Queuing](/_en/2026-11-29-vertica-resource-pool-advanced-routing.md)
 - [Reading Vertica Workload Analyzer Output: Should You Take Its Advice?](/_en/2026-11-30-vertica-workload-analyzer.md)
+- [Vertica 25.4 to 26.x Upgrade SOP: Pre-checks, Order of Operations, and Rollback Criteria](/_en/2026-12-01-vertica-upgrade-26x-sop.md)
 
 ## 本機開發
 

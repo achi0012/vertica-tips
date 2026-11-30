@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360" role="img" aria-labelledby="t d">
+  <title id="t">Vertica 25.4 到 26.x 升級的四道閘門</title>
+  <desc id="d">路徑、前置檢查、停機執行、升級後驗證四道閘門，任一驗證失敗則回到回滾：重裝舊版 RPM 並還原備份。圖中數字為 2026-12-01 在 testdb 的實測值。</desc>
+  <style>
+    .bg { fill: #f7f9fc; }
+    .box { fill: #ffffff; stroke: #c9d4e3; stroke-width: 1.5; }
+    .gate { fill: #eef3fb; stroke: #8aa7cc; stroke-width: 1.5; }
+    .warn { fill: #fdf1ef; stroke: #d08a7c; stroke-width: 1.5; }
+    .ttl { font: 700 18px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #1f2d3d; }
+    .h { font: 700 14px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #24405e; }
+    .b { font: 12px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #33475b; }
+    .n { font: 12px "SFMono-Regular", Consolas, monospace; fill: #24405e; }
+    .note { font: 12px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #6b7c90; }
+    .arrow { stroke: #7b8ea6; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .rb { stroke: #b5563f; stroke-width: 2; fill: none; marker-end: url(#ahr); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8ea6"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b5563f"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="820" height="360"/>
+  <text class="ttl" x="24" y="36">25.4 → 26.x 升級：四道閘門</text>
+  <text class="note" x="24" y="58">實測環境 v25.4.0-0 · 單節點 · 2026-12-01；升級步驟依官方 26.1 文件，未執行</text>
+
+  <!-- Gate 1 -->
+  <rect class="gate" x="24" y="80" width="178" height="150" rx="8"/>
+  <text class="h" x="40" y="106">① 路徑</text>
+  <text class="b" x="40" y="130">25.4 → 26.2 直達</text>
+  <text class="b" x="40" y="150">12.0 起可跳過</text>
+  <text class="b" x="40" y="170">中繼版本</text>
+  <text class="b" x="40" y="196">26.4 LTS</text>
+  <text class="b" x="40" y="214">尚無官方日期</text>
+
+  <!-- Gate 2 -->
+  <rect class="gate" x="222" y="80" width="178" height="150" rx="8"/>
+  <text class="h" x="238" y="106">② 前置檢查</text>
+  <text class="n" x="238" y="130">catalog 137,165 KB</text>
+  <text class="n" x="238" y="150">free 206,391 MB</text>
+  <text class="n" x="238" y="170">max ROS 267</text>
+  <text class="n" x="238" y="190">UDx 32 / 1 無效</text>
+  <text class="n" x="238" y="210">DV 291,677 列</text>
+
+  <!-- Gate 3 -->
+  <rect class="gate" x="420" y="80" width="178" height="150" rx="8"/>
+  <text class="h" x="436" y="106">③ 停機執行</text>
+  <text class="b" x="436" y="130">stop_db 全叢集</text>
+  <text class="b" x="436" y="150">解安裝加值套件</text>
+  <text class="n" x="436" y="170">rpm -Uvh → 更新</text>
+  <text class="b" x="436" y="190">start_db 轉 catalog</text>
+  <text class="b" x="436" y="210">全程需要 root</text>
+
+  <!-- Gate 4 -->
+  <rect class="gate" x="618" y="80" width="178" height="150" rx="8"/>
+  <text class="h" x="634" y="106">④ 驗證</text>
+  <text class="b" x="634" y="130">build 只有一種</text>
+  <text class="b" x="634" y="150">K-Safe 回復</text>
+  <text class="b" x="634" y="170">projection</text>
+  <text class="b" x="634" y="188">up_to_date 全真</text>
+  <text class="b" x="634" y="210">smoke test 3–5 條</text>
+
+  <!-- flow arrows -->
+  <path class="arrow" d="M 202 155 L 218 155"/>
+  <path class="arrow" d="M 400 155 L 416 155"/>
+  <path class="arrow" d="M 598 155 L 614 155"/>
+
+  <!-- rollback -->
+  <rect class="warn" x="420" y="266" width="376" height="64" rx="8"/>
+  <text class="h" x="436" y="290">回滾（不支援降版）</text>
+  <text class="b" x="436" y="312">任一驗證失敗：重裝舊版 RPM + 還原升級前備份</text>
+  <path class="rb" d="M 707 230 L 707 262"/>
+  <text class="note" x="24" y="300">升級期間資料庫停機，</text>
+  <text class="note" x="24" y="318">K-Safe 不會讓它變成滾動升級。</text>
+  <text class="note" x="24" y="342">回滾前先確認備份可讀、舊版套件在手上。</text>
+</svg>
