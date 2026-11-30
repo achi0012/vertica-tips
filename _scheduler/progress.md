@@ -1,7 +1,7 @@
 # 文章產線進度
 
 > 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`。
-> 更新時間：2026-12-01 05:11（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
+> 更新時間：2026-12-01 05:14（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
 
 排程：每天 05:00 產下一篇（中英文各一），完成後 commit + push；週日 20:00 另檢查官方公告。
 
@@ -52,5 +52,5 @@
 | 6 | [Vertica 安全連線與認證：TLS、LDAP、Kerberos 怎麼選、怎麼組合](https://achi0012.github.io/vertica-tips/2026/11/vertica-tls-ldap-kerberos-auth/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/11/vertica-tls-ldap-kerberos-auth/) | 2026-11-28 | ✅ |
 | 7 | [Vertica 資源池進階：cascade、execution-time routing 與優先級排程](https://achi0012.github.io/vertica-tips/2026/11/vertica-resource-pool-advanced-routing/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/11/vertica-resource-pool-advanced-routing/) | 2026-11-29 | ✅ |
 | 8 | [Vertica Workload Analyzer 解讀：它給的三類建議該不該照做](https://achi0012.github.io/vertica-tips/2026/11/vertica-workload-analyzer/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/11/vertica-workload-analyzer/) | 2026-11-30 | ✅ |
-| 9 | [Vertica 25.4 → 26.x 升級 SOP：前置檢查、執行順序與回滾條件](https://achi0012.github.io/vertica-tips/2026/12/vertica-upgrade-26x-sop/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-upgrade-26x-sop/) | 2026-12-01 | ✅ |
+| 9 | [Vertica 25.4 → 26.x 升級 SOP：前置檢查、執行順序與回滾條件](https://achi0012.github.io/vertica-tips/2026/11/vertica-upgrade-26x-sop/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/11/vertica-upgrade-26x-sop/) | 2026-12-01 | ✅ |
 | 10 | Vertica 監控整合：Prometheus exporter 與 Grafana 儀表板設計 | — | 預計 12-02 | ⬜ |

@@ -2,6 +2,7 @@
 """Generate llms.txt from the Chinese and English post front matter."""
 from __future__ import annotations
 
+import datetime as dt
 import re
 from pathlib import Path
 
@@ -28,10 +29,29 @@ def slug(path: Path) -> str:
 
 def url(path: Path, lang: str) -> str:
     fm = parse(path)
-    date = str(fm.get("date", ""))[:10]
-    y, m = date.split("-")[:2] if len(date) >= 7 else ("1970", "01")
+    y, m = permalink_month(fm)
     prefix = "/en" if lang == "en" else ""
     return f"{PREFIX}{prefix}/{y}/{m}/{slug(path)}/"
+
+
+def permalink_month(fm: dict) -> tuple[str, str]:
+    """Jekyll 預設時區是 UTC；front matter 的 +0800 日期要換算後才是網址上的年月。"""
+    d = fm.get("date")
+    if isinstance(d, str):
+        s = d.strip()
+        try:
+            d = dt.datetime.strptime(s, "%Y-%m-%d %H:%M:%S %z")
+        except ValueError:
+            try:
+                d = dt.datetime.fromisoformat(s)
+            except ValueError:
+                return (s[:4], s[5:7]) if len(s) >= 7 else ("1970", "01")
+    if isinstance(d, dt.datetime):
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone(dt.timedelta(hours=8)))
+        u = d.astimezone(dt.timezone.utc)
+        return f"{u.year:04d}", f"{u.month:02d}"
+    return "1970", "01"
 
 
 def line(path: Path, lang: str) -> str:

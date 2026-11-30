@@ -28,12 +28,18 @@ def read_fm_date(p: Path) -> str | None:
 
 
 def site_date(p: Path) -> tuple[str, str]:
-    """回傳 (yyyy/mm, 年份) 給網址用。"""
+    """回傳 (yyyy/mm, 年份) 給網址用。
+
+    Jekyll 預設時區是 UTC，而檔名日期對應 05:00 +0800，換算後才是網址年月。
+    """
     d = read_fm_date(p)
     if not d:
         return "", ""
-    y, m, _ = d.split("-")
-    return f"{y}/{m}", y
+    local = dt.datetime.strptime(d, "%Y-%m-%d").replace(
+        hour=5, tzinfo=dt.timezone(dt.timedelta(hours=8))
+    )
+    u = local.astimezone(dt.timezone.utc)
+    return f"{u.year}/{u.month:02d}", str(u.year)
 
 
 def find(slug: str, sub: str) -> Path | None:
