@@ -90,7 +90,7 @@ Two other documented changes affect the decision:
 - **The source version is out of support**: 23.4 maintenance ended 2026-10-31. The official guidance for unsupported versions is to contact support, not to force the upgrade; crossing an EOL version leaves you without a vendor backstop.
 - **The OS is not on the target support matrix**: this host is Ubuntu 26.04.1 and the 26.x matrix has to be checked separately. An unsupported OS stops the installer at the platform check; no SQL change fixes that.
 - **A UDx has `is_valid=false`**: fix it first. This cluster has one, and carrying it into the window means debugging a compile problem while the business is down.
-- **Free space in the catalog directory is too low**: the documentation says to compare current catalog usage with free space in the same directory; if you do not have two to three times the catalog size, clean up first.
+- **Free space in the catalog directory is too low**: the documentation says to compare current catalog usage with free space in the same directory; if free space is down to the same order of magnitude as the catalog, clean up first.
 
 An upgrade buys support and features. It does not fix slow queries; leave performance to statistics and projections.
 
@@ -383,7 +383,7 @@ The documentation recommends sandboxing a secondary subcluster for Eon: move it 
 
 ### Backup size and window: do not mix the two scales
 
-The license audit measured **279.8 GB** for testdb. That is the logical size including all data; Enterprise full-backup space and time should be estimated from that, not from the 0.131 GB catalog. EON's `eondb` holds 11.16 GiB of data, but a full vbr backup still copies ROS objects (it is not catalog-only); only an in-db restore point is catalog-level. Keeping those numbers apart prevents both "the EON backup takes minutes" and "the upgrade takes under a minute" mistakes.
+The license audit measured **279.8 GB** for testdb. That is the logical size including all data; Enterprise full-backup space and time should be estimated from that, not from the 0.131 GB catalog. EON's `eondb` holds 11.16 GiB of data, but a full vbr backup still copies ROS objects (it is not catalog-only; see the measured EON backup article in this series); only an in-db restore point is catalog-level. Keeping those numbers apart prevents both "the EON backup takes minutes" and "the upgrade takes under a minute" mistakes.
 
 Local `vbr` is a symlink to `vbr.py`, and `vbr --version` returns `option --version not recognized`; determine the version from the package or `--help`, not from the filename.
 

@@ -94,7 +94,7 @@ AI Keywords: Vertica 升級, 25.4, 26.1, 26.2, install_vertica, update_vertica, 
 - **來源版本已不在支援清單**：23.4 的維護已在 2026-10-31 結束。官方對不支援版本的說法是聯絡技術支援，不是硬上；跨過 EOL 版本升級，出事時沒有原廠背書。
 - **OS 不在目標版支援矩陣**：本機是 Ubuntu 26.04.1，26.x 的支援清單要另外核對。OS 不相容時，installer 會在平台檢查就停下，這不是資料庫問題，改 SQL 也沒用。
 - **UDx 有 `is_valid=false`**：先修好再升。本機就有一個，帶著它升級等於把編譯問題塞進維護窗口。
-- **catalog 目錄可用空間不足**：官方要求先比對 catalog 目前用量與同目錄可用空間；不足 2–3 倍就先清磁碟，不要賭。
+- **catalog 目錄可用空間不足**：官方要求先比對 catalog 目前用量與同目錄可用空間；若可用空間只剩 catalog 同一個量級，先清磁碟，不要賭。
 
 升級解決的是版本支援與功能缺口，不會順便修好慢查詢。把效能問題留給統計與 projection，不要期待換版。
 
@@ -386,7 +386,7 @@ Hint: Try again with su or sudo
 
 ### 備份大小與窗口：兩個量級不要混
 
-本機 testdb 的授權稽核量到 **279.8 GB**，這是含所有資料的邏輯大小；Enterprise 全備的備份空間與時間要用這個量級估，不是用 catalog 的 0.131 GB。EON 的 `eondb` 目前總資料 11.16 GiB，但 vbr 全備仍會複製 ROS 物件（不是「只備 catalog」）；真正只碰 catalog 的是 in-db restore point。把這兩個數字分清楚，才不會把 EON 備份估成幾分鐘，也不會用 0.131 GB 去說「升級很快」。
+本機 testdb 的授權稽核量到 **279.8 GB**，這是含所有資料的邏輯大小；Enterprise 全備的備份空間與時間要用這個量級估，不是用 catalog 的 0.131 GB。EON 的 `eondb` 目前總資料 11.16 GiB，但 vbr 全備仍會複製 ROS 物件（不是「只備 catalog」，見本系列 EON 備份一篇的實測）；真正只碰 catalog 的是 in-db restore point。把這兩個數字分清楚，才不會把 EON 備份估成幾分鐘，也不會用 0.131 GB 去說「升級很快」。
 
 本機的 vbr 是 `vbr.py` 的 symlink，`vbr --version` 會回 `option --version not recognized`；版本要用套件版本或 `--help` 確認，不要憑檔名猜。
 
