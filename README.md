@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 46 篇中文文章，均有對應英文版。
+目前共 47 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -71,6 +71,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica 資源池進階：CASCADE 子池、執行時路由與排隊實測](/_posts/2026-11-29-vertica-resource-pool-advanced-routing.md)
 - [Vertica Workload Analyzer 解讀：它給的三類建議該不該照做](/_posts/2026-11-30-vertica-workload-analyzer.md)
 - [Vertica 25.4 → 26.x 升級 SOP：前置檢查、執行順序與回滾條件](/_posts/2026-12-01-vertica-upgrade-26x-sop.md)
+- [Vertica 監控整合：不用 exporter，用內建 /v1/metrics 接上 Prometheus 與 Grafana](/_posts/2026-12-02-vertica-prometheus-grafana-monitoring.md)
 
 ### English Versions
 
@@ -117,6 +118,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Advanced Vertica Resource Pools: CASCADE Subpools, Runtime Routing, and Queuing](/_en/2026-11-29-vertica-resource-pool-advanced-routing.md)
 - [Reading Vertica Workload Analyzer Output: Should You Take Its Advice?](/_en/2026-11-30-vertica-workload-analyzer.md)
 - [Vertica 25.4 to 26.x Upgrade SOP: Pre-checks, Order of Operations, and Rollback Criteria](/_en/2026-12-01-vertica-upgrade-26x-sop.md)
+- [Monitoring Vertica Without an Exporter: Built-in /v1/metrics with Prometheus and Grafana](/_en/2026-12-02-vertica-prometheus-grafana-monitoring.md)
 
 ## 本機開發
 
