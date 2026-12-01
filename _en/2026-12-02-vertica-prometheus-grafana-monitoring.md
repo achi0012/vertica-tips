@@ -10,7 +10,7 @@ faq:
   - q: "Do you need an exporter to monitor Vertica with Prometheus?"
     a: "Not on 25.4. The /v1/metrics endpoint is built into each node's HTTPS service on port 8443; the local testdb returned 91 metric families and 836 samples per scrape, and each EON node returned 111-112 families. An external exporter (the Go one, default port 9968) is only needed for custom SQL that /v1/metrics does not expose."
   - q: "Why does histogram_quantile return NaN for query latency?"
-    a: "Because the buckets are cumulative counters since node start. An idle resource pool has an unchanged count over the window, so rate() is all zeros and histogram_quantile returns NaN. On this host four of five pools returned NaN while the pool with traffic, general, returned 4,287.5 ms. Filter by pool_name or add a > 0 guard."
+    a: "Because the buckets are cumulative counters since node start. An idle resource pool has an unchanged count over the window, so rate() is all zeros and histogram_quantile returns NaN. On this host five of six pools returned NaN while the pool with traffic, general, returned 4,287.5 ms. Filter by pool_name or add a > 0 guard."
   - q: "Why does avg() produce -6.1e18 for file system latency?"
     a: "vertica_file_system_overall_average_latency_ms returns the int64 minimum, -9.223372036854776e18, for file systems that are not in use. Sixteen of the 24 samples here were that sentinel, which dragged avg() to -6,148,914,691,236,517,000. Always filter to a concrete file_system value or drop values below zero."
   - q: "Does vertica_query_requests_failed_total count syntax errors?"

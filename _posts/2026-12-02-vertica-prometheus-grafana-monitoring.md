@@ -10,7 +10,7 @@ faq:
   - q: "Vertica 要裝 exporter 才能被 Prometheus 監控嗎？"
     a: "25.4 不需要。/v1/metrics 端點內建在每個節點的 HTTPS 服務（8443），本機 testdb 實測回 91 個 metric family、836 個 sample，EON 每個節點 111–112 個 family。外部 exporter（Go 版、預設 9968）只有在你要抓 /v1/metrics 沒有的自訂 SQL 時才需要。"
   - q: "為什麼 histogram_quantile 算出來的 P95 是 NaN？"
-    a: "因為 bucket 是「自節點啟動以來的累計值」，閒置的資源池在 5 分鐘窗口內計數沒變，rate() 全為 0，histogram_quantile 就回 NaN。本機 5 個資源池中 4 個是 NaN，只有有流量的 general 回 4,287.5 ms；用 pool_name 過濾或加 > 0 條件即可。"
+    a: "因為 bucket 是「自節點啟動以來的累計值」，閒置的資源池在 5 分鐘窗口內計數沒變，rate() 全為 0，histogram_quantile 就回 NaN。本機 6 個資源池中 5 個是 NaN，只有有流量的 general 回 4,287.5 ms；用 pool_name 過濾或加 > 0 條件即可。"
   - q: "PromQL 的 avg() 為什麼會算出 -6.1e18 這種數字？"
     a: "vertica_file_system_overall_average_latency_ms 對沒使用的檔案系統回傳 int64 最小值 -9.223372036854776e18 當哨兵值。本機 24 個 sample 中有 16 個是哨兵，avg() 被拉成 -6,148,914,691,236,517,000；一定要加 file_system=\"S3\" 之類的過濾，或先 > 0 篩掉。"
   - q: "vertica_query_requests_failed_total 會抓到語法錯誤嗎？"
