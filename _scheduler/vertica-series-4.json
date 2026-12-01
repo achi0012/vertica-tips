@@ -1,0 +1,275 @@
+{
+  "series": "vertica-series-4",
+  "timezone": "Asia/Taipei",
+  "created": "2026-12-02",
+  "starts_after": "vertica-series-3.json",
+  "note": "第四系列：12 篇（通用 8 + EON 4，EON 連續排在最後）。核准 2026-12-02；後續擴充等這批寫完再議。",
+  "env": {
+    "testdb": "127.0.0.1:5433 / testdb / v25.4.0-0 單節點（可建 lab schema）",
+    "eondb": "192.168.100.9:1533 / 3 節點 / K-Safe=0（唯讀）",
+    "helper": "/usr/bin/python3 ~/.hermes/scripts/sched/connect_eondb.py --sql \"<SQL>\""
+  },
+  "topics": [
+    {
+      "n": 1,
+      "id": "audit-consistency",
+      "slug": "vertica-audit-data-consistency",
+      "zh_title": "Vertica 資料一致性驗證：用 AUDIT() 抓出無聲的資料損壞",
+      "en_title": "Verifying Data Consistency in Vertica with AUDIT()",
+      "categories": "vertica operations",
+      "tags": [
+        "vertica",
+        "audit",
+        "consistency",
+        "checksum",
+        "projection",
+        "data-integrity"
+      ],
+      "why_gap": "現有 46 篇沒有任何一篇講「怎麼證明資料是對的」。備份篇講備份、載入篇講載入，但載入後、升級後、節點故障後的一致性驗證完全空白。",
+      "description_zh": "AUDIT() 會對同一張表的不同 projection 各算一份 checksum，是 Vertica 內建、最便宜的一致性驗證工具。本文在 lab schema 建一張有多個 projection 的表，實測正常情況、故意改壞單一 projection、以及節點故障後的差異，並說明什麼時候該跑、跑完數字不一致要怎麼追。",
+      "description_en": "AUDIT() computes a checksum per projection for the same table, making it the cheapest built-in consistency check in Vertica. This article builds a table with several projections in a lab schema and runs AUDIT across normal conditions, a deliberately corrupted projection, and after a node failure, then explains when to run it and how to chase a mismatch.",
+      "brief": "AUDIT() 語法與回傳值意義；為何要對「每個 projection」比對而不是只看一列；與 ANALYZE_STATISTICS、SELECT COUNT(*) 的差別；跑的成本（會掃全表嗎）；排程化的方式；不一致時的處理順序（先看 Delete Vectors 與 ROS 是否 merge 中）；實測：改壞一個 projection 後 AUDIT 的輸出長什麼樣。",
+      "verify": "已確認 testdb v25.4.0-0 的 AUDIT() 可執行（實跑回傳 ['0']）。所有測試表建在 article_lab_<id>，結束 DROP SCHEMA CASCADE。必須貼出 (1) 正常表的 AUDIT 輸出 (2) 刻意造成不一致後的 AUDIT 輸出，兩者都要是真實執行結果，不得編造 checksum。"
+    },
+    {
+      "n": 2,
+      "id": "locks",
+      "slug": "vertica-locks-concurrency-contention",
+      "zh_title": "Vertica 鎖與並行衝突診斷：誰在擋我的 DDL",
+      "en_title": "Diagnosing Locks and Concurrency Contention in Vertica",
+      "categories": "vertica performance",
+      "tags": [
+        "vertica",
+        "locking",
+        "concurrency",
+        "v-monitor",
+        "ddl",
+        "blocking"
+      ],
+      "why_gap": "六月那篇 13 步驟檢查清單只有一行「查鎖衝突」，沒有拆解。實務上「ALTER TABLE 卡住」是最常見的求救訊號，卻沒有專文。",
+      "description_zh": "Vertica 的鎖不像 OLTP 資料庫那樣細，但 DDL 與長時間查詢撞在一起時一樣會卡。本文用兩個並行 session 實際製造衝突，從 v_monitor.locks 讀出誰拿到鎖、誰在等、等的是哪個物件、鎖模式是什麼，並整理安全解除的方式（哪些情況可以取消、哪些絕對不能動）。",
+      "description_en": "Vertica's locking is coarser than an OLTP database, yet DDL colliding with a long query stalls just the same. This article creates real contention with two concurrent sessions, reads v_monitor.locks to show who holds the lock, who waits, on which object, and in what mode, then lays out safe ways to clear it, including which cases must never be cancelled.",
+      "brief": "v_monitor.locks 與 v_monitor.sessions 的 join；鎖模式（S/X/IX 等）在 Vertica 的實際意義；四種常見衝突情境（ALTER TABLE vs SELECT、COPY vs SELECT、DROP PROJECTION、catalog 鎖）；辨識「等鎖」與「等資源池」的差別（queue resource vs lock）；安全解除順序：先查再等、確認再 cancel、絕不強殺 TM。",
+      "verify": "已確認 v_monitor.locks 存在且可查（目前 0 筆）。要真實製造衝突：用兩個獨立 session（vsql-testdb 背景執行 + 另一個前台），在 lab schema 上演練，貼出衝突當下 v_monitor.locks 的真實輸出。不得在既有表上做 ALTER，全部在 article_lab_<id>。"
+    },
+    {
+      "n": 3,
+      "id": "copy-errors",
+      "slug": "vertica-copy-error-handling-rejected",
+      "zh_title": "COPY 載入失敗怎麼辦：REJECTED、exceptions 表與壞檔復原",
+      "en_title": "When COPY Fails: REJECTED Rows, Exceptions Tables, and Recovery",
+      "categories": "vertica data-load",
+      "tags": [
+        "vertica",
+        "copy",
+        "data-load",
+        "rejected",
+        "exceptions",
+        "rejectmax",
+        "error-handling"
+      ],
+      "why_gap": "六月那篇 COPY 深度解析講架構與效能，但「載到一半壞掉怎麼救」沒寫。這是每天都會遇到的情境。",
+      "description_zh": "真實的資料檔一定會有髒資料。本文實測四種處理方式：整批 ABORT、REJECTMAX 容許部分錯誤、把錯誤列寫進 exceptions 表、以及用 REJECTED 檔案定位壞行，並比較各自的代價。最後給一份「壞檔進來時的處理決策樹」，包含如何只重跑失敗的那批而不重複載入。",
+      "description_en": "Real data files always contain dirty rows. This article tests four strategies: aborting the batch, tolerating errors with REJECTMAX, writing bad rows to an exceptions table, and locating them via the REJECTED file, comparing the cost of each. It closes with a decision tree for handling a bad file, including how to rerun only the failed batch without double loading.",
+      "brief": "ABORT ON ERROR 與 REJECTMAX 的差別；exceptions 表的欄位與事後查法；REJECTED 檔案的命名與位置；NO COMMIT 與交易邊界（載入失敗後資料留不留）；如何計算「已載入 vs 未載入」做增量重跑；常見錯誤碼對照（型別不符、欄數不符、編碼問題、換行符）。",
+      "verify": "在 article_lab_<id> 建目標表與多份壞檔（欄數不符、型別錯、NULL 進 NOT NULL、編碼壞），四種策略都實跑並貼真實錯誤訊息與行數統計。檔案寫在 /tmp/opencode。結束 DROP SCHEMA CASCADE，不留任何資料。"
+    },
+    {
+      "n": 4,
+      "id": "live-aggregate",
+      "slug": "vertica-live-aggregate-prejoin-projection",
+      "zh_title": "Live Aggregate 與 Pre-join Projection：讓 GROUP BY 愈跑愈快",
+      "en_title": "Live Aggregate and Pre-join Projections: Making GROUP BY Faster Over Time",
+      "categories": "vertica performance",
+      "tags": [
+        "vertica",
+        "projection",
+        "live-aggregate",
+        "pre-join",
+        "group-by",
+        "refresh"
+      ],
+      "why_gap": "投影設計那篇講 segmentation / sort order / encoding，但兩種特殊投影（即時聚合、預先 join）完全沒提，而它們正是報表查詢最有效的加速手段。",
+      "description_zh": "Live Aggregate Projection 會在載入時就維護聚合結果，查詢時直接讀小表；Pre-join Projection 則把常用的 join 結果先物化。本文實測兩者的建立方式、refresh 行為、哪些聚合函數不支援，以及在寫入頻繁的表上為什麼可能反而變慢。",
+      "description_en": "A live aggregate projection maintains aggregated results at load time so queries read a much smaller structure; a pre-join projection materialises the result of a frequent join. This article tests how both are created, how refresh behaves, which aggregate functions are unsupported, and why they can slow down write-heavy tables.",
+      "brief": "CREATE PROJECTION ... GROUP BY 的語法與限制（不支援的函數清單實測）；refresh 時機（自動 vs REFRESH_PROJECTIONS）；v_catalog.projections 的 is_aggregate_projection 與 aggregate_type 怎麼讀；pre-join projection 的 join 條件限制；與一般 projection 的查詢時間對照；寫入放大成本的量測方式。",
+      "verify": "已確認 v_catalog.projections 有 is_aggregate_projection 與 aggregate_type 兩欄。在 lab schema 建事實表與三種 projection，實測同一條 GROUP BY 查詢在有/無 live aggregate 下的時間與 EXPLAIN 差異，貼真實數字。結束 DROP SCHEMA CASCADE。"
+    },
+    {
+      "n": 5,
+      "id": "partition-lifecycle",
+      "slug": "vertica-partition-lifecycle-archive",
+      "zh_title": "分區生命週期管理：自動新增、歸檔到下線的完整流程",
+      "en_title": "Partition Lifecycle Management: Auto-Create, Archive, and Retire",
+      "categories": "vertica operations",
+      "tags": [
+        "vertica",
+        "partition",
+        "archiving",
+        "export",
+        "purge",
+        "retention",
+        "space"
+      ],
+      "why_gap": "分區那篇只講設計與 pruning，刪除資料那篇講 DROP PARTITION，但「每月自動長出分區、舊分區先歸檔再刪、刪完空間什麼時候真的還回來」這條維運流程沒有整合成一篇。",
+      "description_zh": "分區的真正價值在維運：時間到自動長出新分區、舊分區歸檔到外部儲存後刪除、空間即時回收。本文實測分區函數、跨年分區的邊界行為、DROP PARTITION 後空間是否立刻釋放（以及為什麼有時候沒有）、以及 purge 與 mergeout 的角色。",
+      "description_en": "The real value of partitioning is operational: partitions appear automatically as time advances, old ones get archived and dropped, and space is reclaimed. This article tests partition functions, the boundary behaviour across year ends, whether space is actually released right after DROP PARTITION (and why sometimes it is not), and the roles of purge and mergeout.",
+      "brief": "PARTITION BY 與 partition function 的寫法；分區邊界（月界、年界、時區）實測；DROP PARTITION 後 v_monitor.partitions / storage_containers 的變化；空間回收與 PURGE、mergeout 的關係；歸檔流程（EXPORT 舊分區 → 驗證 → DROP）；保留政策怎麼寫成可執行的 SQL；EON 上的差異（depot 與 communal）。",
+      "verify": "在 lab schema 建按月的分區表並灌入跨月資料，實測 (1) 新分區自動建立 (2) DROP PARTITION 前後 partitions/containers/大小的真實數字 (3) 歸檔後讀回驗證。若空間未即時釋放，要貼出實際觀察到的延遲，不得聲稱立即回收。結束 DROP SCHEMA CASCADE。"
+    },
+    {
+      "n": 6,
+      "id": "timezone",
+      "slug": "vertica-timezone-timestamptz-pitfalls",
+      "zh_title": "時區與時間欄位實戰：TIMESTAMPTZ、AT TIME ZONE 與 UTC 邊界",
+      "en_title": "Time Zones in Vertica: TIMESTAMPTZ, AT TIME ZONE, and UTC Boundaries",
+      "categories": "vertica sql",
+      "tags": [
+        "vertica",
+        "timezone",
+        "timestamptz",
+        "utc",
+        "date-trunc",
+        "sql"
+      ],
+      "why_gap": "這站自己就踩過：llms.txt 與進度看板的 permalink 月份因為用本地時間算，跨 UTC 邊界時算錯月份（commit 5682e94）。時區是最容易靜默出錯的一塊，卻沒有專文。",
+      "description_zh": "同一筆事件時間，在 TIMESTAMP、TIMESTAMPTZ、以及不同 session 時區下會看到不同結果，而多半不會報錯，只會安安靜靜算錯。本文用實測示範三種欄位型別的行為、AT TIME ZONE 的轉換方向、session 時區的影響範圍，以及 DATE_TRUNC 在月界／年界出錯的實際案例。",
+      "description_en": "The same event time looks different under TIMESTAMP, TIMESTAMPTZ, and different session time zones, usually without any error, just a silently wrong answer. This article demonstrates the behaviour of all three types, the direction AT TIME ZONE converts, the scope of session time zone, and a real case where DATE_TRUNC returned the wrong month at a year boundary.",
+      "brief": "TIMESTAMP vs TIMESTAMPTZ 的儲存差異（有無 offset）；SET TIME ZONE 與 v_catalog.session_parameters；AT TIME ZONE 的轉換方向（容易搞反）；DATE_TRUNC 與時區的交互；在 00:00–08:00 之間跑的日報為什麼會少一天；跨年、閏年、DST 邊界實測；寫入端與查詢端時區不一致時的防禦寫法。",
+      "verify": "在 testdb 實跑所有對照（同一時間以三種型別存、三種 session 時區查），貼出真實輸出表格；必須重現至少一個「看似正確其實差一天／差一個月」的案例並給出正確寫法。全程只讀或建 lab schema，不修改任何現有資料。"
+    },
+    {
+      "n": 7,
+      "id": "udl",
+      "slug": "vertica-python-udl-source-sink",
+      "zh_title": "Python UDx 進階：用 UDL 把外部資料源接進 Vertica",
+      "en_title": "Advanced Python UDx: Pulling External Sources into Vertica with a UDL",
+      "categories": "vertica udx",
+      "tags": [
+        "vertica",
+        "udx",
+        "udl",
+        "python",
+        "source",
+        "sink",
+        "etl"
+      ],
+      "why_gap": "第三系列那篇只做到 Scalar / Transform / Aggregate 三種函數。UDL（User Defined Load）是另一條路線：用 Python 直接定義資料來源與目的端，適合沒有原生 connector 的 API。",
+      "description_zh": "系統沒有對應的 connector 時，UDL 讓你用 Python 寫 source（讀）與 sink（寫），再從 SQL 端以 COPY 或 SELECT 觸發。本文實測一個從 HTTP API 抓 JSON 的 source UDL，包含分片、節點分工、錯誤處理與型別對應。",
+      "description_en": "When no native connector exists, a UDL lets you define a Python source (read) and sink (write), triggered from SQL via COPY or SELECT. This article builds a source UDL that pulls JSON from an HTTP API, covering partitioning, per-node work distribution, error handling, and type mapping.",
+      "brief": "UDL 與 UDSource / UDFilter / UDParser / UDChunker 的角色分工；CREATE LIBRARY 與 COPY ... SOURCE 的搭配；節點間怎麼分工（誰負責抓哪一段）；錯誤與重試；型別與 schema 對應；安全性（憑證怎麼放）；與 vkafka、外部表的選擇比較表。",
+      "verify": "已確認 v_monitor.udx_events 有 667 筆真實事件可佐證 UDx 執行痕跡。lab schema 內建 UDL、實際用 COPY ... SOURCE 載入一小批資料並貼真實列數；結束 DROP LIBRARY 與 DROP SCHEMA CASCADE。對外 API 若打不通，改用本機檔案 source 並照實說明。"
+    },
+    {
+      "n": 8,
+      "id": "disk-pressure",
+      "slug": "vertica-disk-pressure-ros-pushback",
+      "zh_title": "磁碟快滿了怎麼辦：ROS pushback、水位判讀與空間回收順序",
+      "en_title": "When the Disk Fills Up: ROS Pushback, Watermarks, and the Order of Reclamation",
+      "categories": "vertica operations",
+      "tags": [
+        "vertica",
+        "disk",
+        "ros-pushback",
+        "space",
+        "purge",
+        "mergeout",
+        "operations"
+      ],
+      "why_gap": "空間審計那篇講「怎麼量」，投影那篇提過 ROS pushback 一詞，但「已經快滿了、現在該做什麼、按什麼順序做」沒有專文。這是半夜會被叫起來的題目。",
+      "description_zh": "磁碟水位是 Vertica 最現實的限制。本文先給一份可以立刻跑的現況盤點（各節點磁碟、ROS 容器、Delete Vectors、歷史分區），再說明 ROS pushback 的成因與判讀，最後排出處置順序：哪些動作是安全的、哪些會讓情況更糟、以及為什麼「先 purge 再 mergeout」跟反過來的結果不同。",
+      "description_en": "Disk headroom is Vertica's most concrete constraint. This article starts with an inventory you can run immediately (per-node disk, ROS containers, delete vectors, historical partitions), explains what causes ROS pushback and how to read it, then orders the remediation: which actions are safe, which make things worse, and why purging before mergeout differs from the reverse.",
+      "brief": "水位判讀：各節點磁碟、depot 使用率、ROS 容器大小與數量；ROS pushback 的實際成因與症狀（寫入失敗、查詢變慢）；Delete Vectors 佔比怎麼算；處置順序（DROP PARTITION > PURGE > 調整 mergeout 策略 > 加磁碟）；每個動作的風險與觀察指標；EON 上 depot 與 communal 的不同處理。",
+      "verify": "唯讀盤點在 testdb 與 eondb 都實跑並貼真實數字；有破壞性的動作（DROP/PURGE）只在 lab schema 的分區表上演練，貼出動作前後的空間與容器數對照。不得對現有表做 DROP 或 PURGE。"
+    },
+    {
+      "n": 9,
+      "id": "node-network",
+      "slug": "vertica-node-communication-network",
+      "zh_title": "EON 的節點間通訊與網路排查：節點看起來活著，叢集卻在互相等",
+      "en_title": "Node-to-Node Communication in EON: When Nodes Are Alive but the Cluster Is Waiting",
+      "categories": "vertica eon operations",
+      "tags": [
+        "vertica",
+        "eon",
+        "network",
+        "spread",
+        "point-to-point",
+        "communal",
+        "node-states",
+        "troubleshooting"
+      ],
+      "why_gap": "節點故障恢復那篇處理「節點掛了」，但「節點沒掛、通訊有問題」是另一種更難查的狀況：node_states 全綠，查詢卻一直等。EON 還多了 communal storage 這條路徑。",
+      "description_zh": "EON 節點之間有三種資料路徑：spread（控制訊息）、point-to-point（節點間資料搬移）、以及透過 communal storage 的間接存取。本文用 3 節點 EON 叢集實查 node_states、node_subscriptions、critical_nodes 與 node_evictions，整理「症狀 → 查哪張表 → 看哪個欄位」的排查順序，並說明為什麼重啟永遠不該是第一步。",
+      "description_en": "EON nodes use three data paths: spread for control messages, point-to-point for node-to-node data movement, and indirect access through communal storage. Using the three-node EON cluster, this article reads node_states, node_subscriptions, critical_nodes, and node_evictions, then lays out a symptom-to-table-to-column troubleshooting order and explains why a restart should never be the first move.",
+      "brief": "三條路徑的分工與預設埠（spread / point-to-point / S3）；v_monitor.node_states 的 state 與原因欄位；v_catalog.node_subscriptions 的 subscription_state；v_monitor.critical_nodes 與 node_evictions 代表什麼；為什麼「節點 alive 但查詢卡住」；症狀對照表（跨節點查詢慢、depot fetch 卡住、rebalance 停滯、連線斷續）；與 Enterprise 單節點環境的差異（testdb 只能驗外部連線那一半）。",
+      "verify": "唯讀查 eondb 實跑並貼真實輸出：v_monitor.node_states、v_catalog.node_subscriptions、v_monitor.critical_nodes、v_monitor.node_evictions、v_monitor.depot_fetches。網路層用 ss -ltnp 與節點間連通性測試實跑，不假設埠號。不得重啟任何服務、不得改叢集設定。"
+    },
+    {
+      "n": 10,
+      "id": "eon-depot",
+      "slug": "vertica-eon-depot-eviction-hit-rate",
+      "zh_title": "EON 的 depot 深度解析：1,951 個檔案、693 次 eviction 背後在做什麼",
+      "en_title": "Inside the EON Depot: 1,951 Cached Files and 693 Evictions",
+      "categories": "vertica eon performance",
+      "tags": [
+        "vertica",
+        "eon",
+        "depot",
+        "eviction",
+        "pin-policy",
+        "disk-size-percent",
+        "cache"
+      ],
+      "why_gap": "第二系列講過 depot 的定義與 7 個 storage location，但 depot 的實際運作（放什麼、何時 evict、命中率怎麼算、miss 的代價）沒有專文，而那正是 EON 效能的主戰場。",
+      "description_zh": "depot 是 EON 節點上的本機快取層，它的大小與替換策略直接決定查詢要不要回頭讀 communal storage。本文用本機叢集的實測資料（3 個節點的 depot 大小、1,951 個 depot 檔案、693 次 eviction、2,614 次 upload、30 次 fetch）拆解 depot 的運作，並說明 DiskSizePercent、pin policy 與 eviction 的交互作用。",
+      "description_en": "The depot is the local cache layer on EON nodes; its size and eviction policy decide whether a query has to go back to communal storage. Using real numbers from the local cluster (depot sizes on three nodes, 1,951 depot files, 693 evictions, 2,614 uploads, 30 fetches), this article explains how the depot works and how DiskSizePercent, pin policies, and eviction interact.",
+      "brief": "v_monitor.depot_sizes 每節點的 total/provisioned/used；depot_files 的 1,951 筆怎麼解讀（誰在裡面、多大）；depot_evictions 693 次的成因與時序；depot_uploads 與 fetches 的比例代表什麼；DiskSizePercent 與實際可用空間的落差；pin policy（depot_pin_policies）的用途；命中率怎麼算才有意義；調大 depot 的副作用（擠壓 DATA/TEMP）；EON 與 Enterprise 的 ROS 快取差異。",
+      "verify": "唯讀。實跑 depot_sizes、depot_files、depot_evictions、depot_uploads、depot_fetches、depot_pin_policies 並貼真實輸出；所有數字必須是本次執行結果，不得沿用本文範例數字。不得執行任何 depot 變更（ALTER ... DEPOT 需另立窗口）。"
+    },
+    {
+      "n": 11,
+      "id": "eon-epoch",
+      "slug": "vertica-eon-epoch-grooming",
+      "zh_title": "EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了",
+      "en_title": "Epochs and Grooming in EON: Why Only One Epoch Remains",
+      "categories": "vertica eon operations",
+      "tags": [
+        "vertica",
+        "eon",
+        "epoch",
+        "grooming",
+        "checkpoint",
+        "restore-point",
+        "catalog"
+      ],
+      "why_gap": "Epoch 是 EON 特有、又幾乎沒人講清楚的機制：catalog 的每個版本、查詢看到的一致快照、restore point 能不能還原，全都綁在 epoch 上。46 篇裡一篇都沒有。",
+      "description_zh": "EON 用 epoch 管理 catalog 與資料的可見性版本，並用 grooming 清掉不再需要的舊 epoch。本文用本機叢集實查（v_catalog.epochs 目前只有 1 筆、epoch 相關 checkpoint 表）說明 epoch 何時推進、ancient epochs 如何被回收、grooming 保留策略怎麼看，以及這件事跟 restore point 能不能用之間的關係。",
+      "description_en": "EON uses epochs to version catalog and data visibility, and grooming to reclaim epochs no longer needed. Using real queries on the local cluster (v_catalog.epochs currently holds a single row, plus the checkpoint tables), this article explains when epochs advance, how ancient epochs are reclaimed, how to read the grooming retention policy, and how all of this determines whether a restore point is still usable.",
+      "brief": "epoch 是什麼（catalog 版本 + 交易可見性）；v_catalog.epochs 只有 1 筆代表什麼（不是壞掉）；grooming 的觸發與保留策略；歷史 epoch 被清掉後 restore point 為什麼失效；projection_checkpoint_epochs 的用途；查詢看到的一致性快照與 epoch 的關係；備份/還原篇沒講到的「備份之後 epoch 被 groom 掉」風險。",
+      "verify": "唯讀。實查 v_catalog.epochs、v_catalog.projection_checkpoint_epochs 與相關設定並貼真實輸出（目前 epochs 為 1 筆、resharding_events 為 0 筆，照實呈現）。grooming 保留策略引用官方文件並附版本；不得執行任何 groom 或 epoch 相關操作。"
+    },
+    {
+      "n": 12,
+      "id": "eon-rebalance",
+      "slug": "vertica-eon-rebalance-resharding",
+      "zh_title": "EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔",
+      "en_title": "Rebalance and Resharding in EON: Moving Shards, Not Data Files",
+      "categories": "vertica eon operations",
+      "tags": [
+        "vertica",
+        "eon",
+        "rebalance",
+        "resharding",
+        "shard",
+        "node-subscription",
+        "scaling"
+      ],
+      "why_gap": "六月那篇集群重新平衡講的是 Enterprise 的 projection 搬移。EON 增減節點做的是 shard subscription 重組（resharding），機制完全不同，卻沒有專文。",
+      "description_zh": "EON 擴充或縮減節點時，Vertica 不去搬實體資料檔，而是改變 shard 與節點的訂閱關係，再讓 depot 依需求重新快取。本文用本機叢集的訂閱表與 rebalance/resharding 監控表說明整個過程，並給出「怎麼知道它做完了、卡住了怎麼看」的判斷依據。",
+      "description_en": "When nodes are added or removed in EON, Vertica does not copy data files; it rewires shard subscriptions to nodes and lets the depot re-cache on demand. This article uses the local cluster's subscription tables and the rebalance and resharding monitoring views to explain the whole process, plus how to tell when it has finished and what to inspect when it stalls.",
+      "brief": "resharding 與 rebalance 的差別（改訂閱關係 vs 搬資料）；v_catalog.node_subscriptions 在節點變更前後怎麼變；v_monitor.resharding_events 的判讀（本機目前 0 筆，代表從未 reshard）；v_monitor.rebalance_operations / rebalance_projection_status / rebalance_table_status 三張表的用途；node_subscription_change_phases 的階段；為什麼 K-Safe=0 的叢集 reshard 特別快也特別危險；與 Enterprise rebalancing 的對照表。",
+      "verify": "唯讀。實查 v_catalog.node_subscriptions、v_catalog.shards、v_monitor.resharding_events、v_monitor.rebalance_operations / rebalance_table_status 並貼真實輸出（目前 resharding_events 與 rebalance_operations 皆為 0 筆，照實寫「無紀錄」）。絕對不得執行 ENABLE/DISABLE REBALANCE 或增減節點。"
+    }
+  ]
+}

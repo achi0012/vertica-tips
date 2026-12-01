@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHED = ROOT / "_scheduler"
-SERIES_FILES = ["vertica-series.json", "vertica-eon-series.json", "vertica-series-3.json"]
+SERIES_FILES = ["vertica-series.json", "vertica-eon-series.json", "vertica-series-3.json",
+                "vertica-series-4.json"]
 BASE_URL = "https://achi0012.github.io/vertica-tips"
 
 
