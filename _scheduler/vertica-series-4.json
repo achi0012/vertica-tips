@@ -14,8 +14,8 @@
       "n": 1,
       "id": "audit-consistency",
       "slug": "vertica-audit-data-consistency",
-      "zh_title": "Vertica 資料一致性驗證：用 AUDIT() 抓出無聲的資料損壞",
-      "en_title": "Verifying Data Consistency in Vertica with AUDIT()",
+      "zh_title": "Vertica 資料一致性驗證：AUDIT() 量的是大小，不是對錯",
+      "en_title": "Verifying Data Consistency in Vertica: AUDIT() Measures Size, Not Correctness",
       "categories": "vertica operations",
       "tags": [
         "vertica",

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" aria-label="一致性驗證四層：AUDIT 1.8 毫秒只量大小、count(*) 4.9 毫秒只看列數、HASH 校驗和 98 毫秒能抓內容差異、EXCEPT 235 毫秒定位到列。">
+  <style>
+    .title { font: 700 17px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .sub   { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .h     { font: 700 14px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .t     { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .t2    { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .num   { font: 700 15px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #ffffff; }
+    .badge { font: 600 11px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .card  { fill: #ffffff; stroke: #c9ced6; stroke-width: 1.2; }
+    .weak  { fill: #f6f7f9; stroke: #c9ced6; stroke-width: 1.2; }
+    .ok    { fill: #eef8f1; stroke: #4aa96c; stroke-width: 1.4; }
+    .circ-w{ fill: #9aa4b2; }
+    .circ-o{ fill: #6f7d90; }
+    .circ-g{ fill: #3f8f5c; }
+    .arrow { stroke: #b3bcc9; stroke-width: 1.4; fill: none; }
+  </style>
+
+  <rect x="0" y="0" width="820" height="440" fill="#ffffff"/>
+
+  <text class="title" x="24" y="30">一致性驗證四層：從 1.8 ms 到 235 ms，能回答的問題也跟著變深</text>
+  <text class="sub"   x="24" y="50">testdb v25.4.0-0 · article_lab_audit · orders 20 萬列 / orders_big 500 萬列 · 皆為本機實測</text>
+
+  <!-- layer 1 -->
+  <rect class="weak" x="24" y="68" width="772" height="64" rx="8"/>
+  <circle class="circ-w" cx="48" cy="100" r="13"/>
+  <text class="num" x="48" y="105" text-anchor="middle">1</text>
+  <text class="h" x="72" y="92">AUDIT()：資料量（未壓縮 raw bytes）</text>
+  <text class="t2" x="72" y="114">20 萬列 1.8 ms 回 6,524,010；500 萬列 1.3 ms 回 169,908,710</text>
+  <rect x="648" y="86" width="132" height="26" rx="13" fill="#eceff3" stroke="#c9ced6"/>
+  <text class="badge" x="714" y="103" text-anchor="middle" fill="#5b6673">只量大小</text>
+
+  <path class="arrow" d="M48 132 L48 146"/>
+
+  <!-- layer 2 -->
+  <rect class="weak" x="24" y="146" width="772" height="64" rx="8"/>
+  <circle class="circ-w" cx="48" cy="178" r="13"/>
+  <text class="num" x="48" y="183" text-anchor="middle">2</text>
+  <text class="h" x="72" y="170">count(*)：可見列數</text>
+  <text class="t2" x="72" y="192">500 萬列 4.9 ms；count(單一欄位) 7.2 ms</text>
+  <rect x="648" y="164" width="132" height="26" rx="13" fill="#eceff3" stroke="#c9ced6"/>
+  <text class="badge" x="714" y="181" text-anchor="middle" fill="#5b6673">只看列數</text>
+
+  <path class="arrow" d="M48 210 L48 224"/>
+
+  <!-- layer 3 -->
+  <rect class="ok" x="24" y="224" width="772" height="64" rx="8"/>
+  <circle class="circ-g" cx="48" cy="256" r="13"/>
+  <text class="num" x="48" y="261" text-anchor="middle">3</text>
+  <text class="h" x="72" y="248">逐 projection 的 HASH 校驗和：內容</text>
+  <text class="t2" x="72" y="270">20 萬列 21 ms；500 萬列 98 ms；兩份相同資料同為 819,748,089,497,274,568</text>
+  <rect x="648" y="242" width="132" height="26" rx="13" fill="#dff0e5" stroke="#4aa96c"/>
+  <text class="badge" x="714" y="259" text-anchor="middle" fill="#2f6b45">抓得到差異</text>
+
+  <path class="arrow" d="M48 288 L48 302"/>
+
+  <!-- layer 4 -->
+  <rect class="ok" x="24" y="302" width="772" height="64" rx="8"/>
+  <circle class="circ-g" cx="48" cy="334" r="13"/>
+  <text class="num" x="48" y="339" text-anchor="middle">4</text>
+  <text class="h" x="72" y="326">EXCEPT：哪幾列不同</text>
+  <text class="t2" x="72" y="348">20 萬 vs 20 萬列 235 ms，回傳 order_id 12345 那一列</text>
+  <rect x="648" y="320" width="132" height="26" rx="13" fill="#dff0e5" stroke="#4aa96c"/>
+  <text class="badge" x="714" y="337" text-anchor="middle" fill="#2f6b45">定位到列</text>
+
+  <text class="t2" x="24" y="392">AUDIT 對內容完全無感：20 萬筆金額全部 +1.00 之後，它仍回 6,524,010，與改動前一位不差。</text>
+  <text class="t2" x="24" y="412">metadata 也會騙人：DELETE 1,000 列後 count(*) 是 199,000，projection_storage.row_count 仍停在 200,000。</text>
+  <text class="t2" x="24" y="430">資料來源：2026-12-03 於本機 testdb 實測。</text>
+</svg>
