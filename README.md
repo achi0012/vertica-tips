@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 49 篇中文文章，均有對應英文版。
+目前共 50 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -74,6 +74,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica 監控整合：不用 exporter，用內建 /v1/metrics 接上 Prometheus 與 Grafana](/_posts/2026-12-02-vertica-prometheus-grafana-monitoring.md)
 - [Vertica 資料一致性驗證：AUDIT() 量的是大小，不是對錯](/_posts/2026-12-03-vertica-audit-data-consistency.md)
 - [Vertica 鎖與並行衝突診斷：誰在擋我的 DDL](/_posts/2026-12-04-vertica-locks-concurrency-contention.md)
+- [COPY 載入失敗怎麼辦：REJECTED、exceptions 表與壞檔復原](/_posts/2026-12-05-vertica-copy-error-handling-rejected.md)
 
 ### English Versions
 
@@ -123,6 +124,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Monitoring Vertica Without an Exporter: Built-in /v1/metrics with Prometheus and Grafana](/_en/2026-12-02-vertica-prometheus-grafana-monitoring.md)
 - [Verifying Data Consistency in Vertica: AUDIT() Measures Size, Not Correctness](/_en/2026-12-03-vertica-audit-data-consistency.md)
 - [Diagnosing Locks and Concurrency Contention in Vertica](/_en/2026-12-04-vertica-locks-concurrency-contention.md)
+- [When COPY Fails: REJECTED Rows, Exceptions Tables, and Recovery](/_en/2026-12-05-vertica-copy-error-handling-rejected.md)
 
 ## 本機開發
 

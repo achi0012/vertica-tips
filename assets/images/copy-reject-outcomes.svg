@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="t d">
+  <title id="t">COPY 壞列處理的實際結果</title>
+  <desc id="d">同一份 1,000 列、2 列壞掉的 CSV：預設載入 998 列並回傳成功；ABORT ON ERROR、REJECTMAX 1、轉換錯誤三種情況都是 0 列。</desc>
+  <style>
+    .bg { fill: #0d1117; }
+    .hdr { fill: #e6edf3; font: 700 17px "Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif; }
+    .sub { fill: #8b949e; font: 12px "Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif; }
+    .label { fill: #e6edf3; font: 700 14px "Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif; }
+    .body { fill: #c9d1d9; font: 13px "Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif; }
+    .res  { font: 700 14px "DejaVu Sans Mono",monospace; }
+    .note { fill: #8b949e; font: 12px "Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif; }
+    .box  { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .cell { fill: #10151c; stroke: #30363d; stroke-width: 1; }
+    .accent-red { stroke: #f85149; stroke-width: 1.5; }
+    .accent-amber { stroke: #d29922; stroke-width: 1.5; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="800" height="500"/>
+
+  <text class="hdr" x="20" y="32">同一份檔案，四條路徑只有一條會「安靜地」少資料</text>
+  <text class="sub" x="20" y="55">1,000 列 CSV，其中 2 列壞掉（型別錯誤、欄數不符），Vertica 25.4.0-0 實測</text>
+
+  <!-- row 1 -->
+  <rect class="box accent-red" x="20" y="80" width="760" height="82" rx="6"/>
+  <rect class="cell" x="20" y="80" width="210" height="82" rx="6"/>
+  <text class="label" x="34" y="106">預設（未指定上限）</text>
+  <text class="body" x="34" y="128">REJECTMAX 省略或 0</text>
+  <text class="body" x="34" y="148">＝ 例外次數無上限</text>
+  <text class="body" x="252" y="108">壞列直接丟棄，其餘照載，</text>
+  <text class="body" x="252" y="130">回傳成功、不顯示任何訊息。</text>
+  <text class="body" x="252" y="152">連 NOT NULL 違反也一樣。</text>
+  <text class="res" x="600" y="116" fill="#f85149">998 列</text>
+  <text class="res" x="600" y="140" fill="#8b949e">exit 0</text>
+
+  <!-- row 2 -->
+  <rect class="box accent-amber" x="20" y="172" width="760" height="82" rx="6"/>
+  <rect class="cell" x="20" y="172" width="210" height="82" rx="6"/>
+  <text class="label" x="34" y="198">ABORT ON ERROR</text>
+  <text class="body" x="34" y="220">遇到第一列壞列</text>
+  <text class="body" x="34" y="240">就整批停止</text>
+  <text class="body" x="252" y="200">第 4 列欄數不符，載入立刻中止，</text>
+  <text class="body" x="252" y="222">已解析的列一併回滾。</text>
+  <text class="body" x="252" y="244">錯誤訊息直接指出列號。</text>
+  <text class="res" x="600" y="208" fill="#d29922">0 列</text>
+  <text class="res" x="600" y="232" fill="#8b949e">ERROR 2035</text>
+
+  <!-- row 3 -->
+  <rect class="box accent-amber" x="20" y="264" width="760" height="82" rx="6"/>
+  <rect class="cell" x="20" y="264" width="210" height="82" rx="6"/>
+  <text class="label" x="34" y="290">REJECTMAX 1</text>
+  <text class="body" x="34" y="312">上限＝可容忍的</text>
+  <text class="body" x="34" y="332">壞列「總數」</text>
+  <text class="body" x="252" y="292">第 250 列被拒後額度用盡，</text>
+  <text class="body" x="252" y="314">第 700 列再壞時整批失敗；</text>
+  <text class="body" x="252" y="336">不是「載到第 700 列為止」。</text>
+  <text class="res" x="600" y="300" fill="#d29922">0 列</text>
+  <text class="res" x="600" y="324" fill="#8b949e">ERROR 7293</text>
+
+  <!-- row 4 -->
+  <rect class="box accent-amber" x="20" y="356" width="760" height="82" rx="6"/>
+  <rect class="cell" x="20" y="356" width="210" height="82" rx="6"/>
+  <text class="label" x="34" y="382">轉換錯誤（預設）</text>
+  <text class="body" x="34" y="404">CopyFaultTolerant</text>
+  <text class="body" x="34" y="424">Expressions = 0</text>
+  <text class="body" x="252" y="384">FILLER 欄位做型別轉換失敗時，</text>
+  <text class="body" x="252" y="406">REJECTMAX 不生效、不逐列判斷，</text>
+  <text class="body" x="252" y="428">整批以 ERROR 3117 收場。</text>
+  <text class="res" x="600" y="392" fill="#d29922">0 列</text>
+  <text class="res" x="600" y="416" fill="#8b949e">ERROR 3117</text>
+
+  <text class="note" x="20" y="468">判讀：只有第一列會「回傳成功」，因此排程若不比對列數與金額，少掉的 2 列不會被發現。</text>
+  <text class="note" x="20" y="488">資料來源：2026-12-05 於 testdb（v25.4.0-0、單節點）article_lab_copy schema 實測。</text>
+</svg>
