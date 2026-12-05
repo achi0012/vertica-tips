@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-labelledby="t d">
+  <title id="t">Live Aggregate Projection 的四道判斷閘門</title>
+  <desc id="d">查詢要走到 LAP，必須通過聚合函數、過濾與分組欄位、投影是否已刷新三道檢查；任一關卡失敗就回到 200 萬列的全表掃描。圖中時間與列數為 2026-12-06 在 testdb v25.4.0-0 的實測值。</desc>
+  <style>
+    .bg { fill: #f7f9fc; }
+    .box { fill: #ffffff; stroke: #c9d4e3; stroke-width: 1.5; }
+    .gate { fill: #eef3fb; stroke: #8aa7cc; stroke-width: 1.5; }
+    .warn { fill: #fdf1ef; stroke: #d08a7c; stroke-width: 1.5; }
+    .ok { fill: #edf7ef; stroke: #7fae86; stroke-width: 1.5; }
+    .ttl { font: 700 18px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #1f2d3d; }
+    .h { font: 700 14px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #24405e; }
+    .b { font: 12px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #33475b; }
+    .n { font: 12px "SFMono-Regular", Consolas, monospace; fill: #24405e; }
+    .note { font: 12px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #6b7c90; }
+    .arrow { stroke: #7b8ea6; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .no { stroke: #b5563f; stroke-width: 2; fill: none; marker-end: url(#ahr); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8ea6"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b5563f"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="800" height="480"/>
+  <text class="ttl" x="24" y="34">查詢能不能吃到 LAP：三道閘門</text>
+  <text class="note" x="24" y="56">v25.4.0-0 · 單節點 · 2,000,000 列 / 200 組 · 2026-12-06 實測</text>
+
+  <rect class="box" x="24" y="74" width="330" height="52" rx="8"/>
+  <text class="n" x="40" y="96">SELECT region_id, product_id,</text>
+  <text class="n" x="40" y="114">       SUM(amount), COUNT(*) …</text>
+
+  <path class="arrow" d="M 189 126 L 189 146"/>
+
+  <rect class="gate" x="24" y="150" width="330" height="60" rx="8"/>
+  <text class="h" x="40" y="174">① 聚合只有 SUM / MIN / MAX / COUNT？</text>
+  <text class="b" x="40" y="196">AVG、STDDEV 建不進投影，查詢也會退回全掃</text>
+
+  <path class="arrow" d="M 189 210 L 189 230"/>
+
+  <rect class="gate" x="24" y="234" width="330" height="60" rx="8"/>
+  <text class="h" x="40" y="258">② 過濾、分組欄位都在 GROUP BY 內？</text>
+  <text class="b" x="40" y="280">WHERE qty &gt; 5 這種條件 LAP 答不了</text>
+
+  <path class="arrow" d="M 189 294 L 189 314"/>
+
+  <rect class="gate" x="24" y="318" width="330" height="60" rx="8"/>
+  <text class="h" x="40" y="342">③ is_up_to_date = t？</text>
+  <text class="b" x="40" y="364">新建的 LAP 對既有資料要先 REFRESH</text>
+
+  <path class="arrow" d="M 189 378 L 189 398"/>
+
+  <rect class="ok" x="24" y="402" width="330" height="56" rx="8"/>
+  <text class="h" x="40" y="426">讀 LAP：200 列 · 2,268 bytes · 4.7 ms</text>
+  <text class="b" x="40" y="446">計畫顯示 STORAGE ACCESS … (Rewritten LAP)</text>
+
+  <path class="no" d="M 354 180 L 392 180"/>
+  <path class="no" d="M 354 264 L 392 264"/>
+  <path class="no" d="M 354 348 L 392 348"/>
+
+  <rect class="warn" x="394" y="152" width="382" height="56" rx="8"/>
+  <text class="b" x="410" y="174">ERROR 6369（函數 ID 2100）；查詢不報錯，</text>
+  <text class="b" x="410" y="194">照樣回 2,000,000 列全掃 · 54.8 ms</text>
+
+  <rect class="warn" x="394" y="236" width="382" height="56" rx="8"/>
+  <text class="b" x="410" y="258">退回 sales_fact_super：Cost 5K、Rows 2M</text>
+  <text class="b" x="410" y="278">只有 SUM/COUNT 的查詢才會被改寫</text>
+
+  <rect class="warn" x="394" y="320" width="382" height="56" rx="8"/>
+  <text class="b" x="410" y="342">WARNING 4468；REFRESH 實測 131.8 ms</text>
+  <text class="b" x="410" y="362">（60 萬列 / 730 組），完成後計畫才改用 LAP</text>
+</svg>
