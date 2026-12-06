@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="560" viewBox="0 0 820 560" role="img" aria-labelledby="t d">
+  <title id="t">分區生命週期與空間回收</title>
+  <desc id="d">七個月份、210 萬列的分區表：DROP_PARTITIONS 在 3 秒內讓 used_bytes 由 22.87 MB 降到 19.61 MB；DELETE 同月份 30 萬列則留下 3.27 MB 容器與 0.30 MB delete vector，mergeout 因無合併對象而不回收，補 10,000 列後才降到 16.43 MB；歸檔並 drop 2026-08 後降到 13.16 MB。數值為 2026-12-07 在 testdb v25.4.0-0 的實測。</desc>
+  <style>
+    .bg { fill: #f7f9fc; }
+    .box { fill: #ffffff; stroke: #c9d4e3; stroke-width: 1.5; }
+    .keep { fill: #eef3fb; stroke: #8aa7cc; stroke-width: 1.5; }
+    .warn { fill: #fdf1ef; stroke: #d08a7c; stroke-width: 1.5; }
+    .note { fill: #fbf7ec; stroke: #d9c48d; stroke-width: 1.5; }
+    .ttl { font: 700 18px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #1f2d3d; }
+    .sub { font: 12px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #6b7c90; }
+    .h { font: 700 13px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #24405e; }
+    .b { font: 12px "Noto Sans CJK TC", "PingFang TC", sans-serif; fill: #33475b; }
+    .n { font: 12px "SFMono-Regular", Consolas, monospace; fill: #24405e; }
+    .arrow { stroke: #7b8ea6; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .br { stroke: #b5563f; stroke-width: 1.6; fill: none; marker-end: url(#ahr); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8ea6"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b5563f"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="820" height="560"/>
+  <text class="ttl" x="24" y="34">分區生命週期：DROP 立即回收，DELETE 要等合併</text>
+  <text class="sub" x="24" y="56">v25.4.0-0 · 單節點 · 7 個月份 × 300,000 列 · 2026-12-07 實測</text>
+
+  <rect class="box" x="24" y="84" width="446" height="76" rx="8"/>
+  <text class="h" x="40" y="108">① 載入 7 個 CSV（COPY ... DIRECT）</text>
+  <text class="b" x="40" y="130">自動長出 7 個分區，每分區 1 個 ROS 容器</text>
+  <text class="n" x="40" y="150">2,100,000 列 · used_bytes 22,871,724</text>
+
+  <path class="arrow" d="M 247 160 L 247 176"/>
+
+  <rect class="keep" x="24" y="176" width="446" height="76" rx="8"/>
+  <text class="h" x="40" y="200">② DROP_PARTITIONS（2026-06）</text>
+  <text class="b" x="40" y="222">容器直接消失，沒有 delete vector</text>
+  <text class="n" x="40" y="242">used_bytes 22,871,724 → 19,606,157</text>
+
+  <path class="arrow" d="M 247 252 L 247 268"/>
+
+  <rect class="warn" x="24" y="268" width="446" height="76" rx="8"/>
+  <text class="h" x="40" y="292">③ DELETE 2026-07 全部 300,000 列</text>
+  <text class="b" x="40" y="314">容器 3,276,274 bytes 留下 + 302,029 bytes DV</text>
+  <text class="n" x="40" y="334">used_bytes 19,606,157（完全不變）</text>
+
+  <path class="arrow" d="M 247 344 L 247 360"/>
+
+  <rect class="keep" x="24" y="360" width="446" height="76" rx="8"/>
+  <text class="h" x="40" y="384">④ 補 10,000 列後再 mergeout</text>
+  <text class="b" x="40" y="406">同分區出現第二個 ROS，才有東西可合併</text>
+  <text class="n" x="40" y="426">used_bytes 19,606,157 → 16,427,912</text>
+
+  <path class="arrow" d="M 247 436 L 247 452"/>
+
+  <rect class="box" x="24" y="452" width="446" height="76" rx="8"/>
+  <text class="h" x="40" y="476">⑤ 歸檔 2026-08 後 DROP</text>
+  <text class="b" x="40" y="498">EXPORT PARQUET 169.2 ms → 外部表驗證 → DROP</text>
+  <text class="n" x="40" y="518">used_bytes 16,427,912 → 13,159,374</text>
+
+  <rect class="note" x="500" y="268" width="296" height="76" rx="8"/>
+  <text class="b" x="514" y="292">單一容器 100% 刪除時，</text>
+  <text class="b" x="514" y="312">mergeout 回報完成（1.243 ms）</text>
+  <text class="b" x="514" y="332">但 0 bytes 回收。</text>
+
+  <rect class="note" x="500" y="452" width="296" height="76" rx="8"/>
+  <text class="b" x="514" y="476">驗證條件：300,000 列、</text>
+  <text class="b" x="514" y="496">sum(amount)=149,861,306.93</text>
+  <text class="b" x="514" y="516">與來源分區一致才刪。</text>
+
+  <path class="br" d="M 470 306 L 500 306"/>
+  <path class="br" d="M 470 490 L 500 490"/>
+</svg>
