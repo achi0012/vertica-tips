@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="560" viewBox="0 0 820 560" role="img" aria-labelledby="t d">
   <title id="t">分區生命週期與空間回收</title>
-  <desc id="d">七個月份、210 萬列的分區表：DROP_PARTITIONS 在 3 秒內讓 used_bytes 由 22.87 MB 降到 19.61 MB；DELETE 同月份 30 萬列則留下 3.27 MB 容器與 0.30 MB delete vector，mergeout 因無合併對象而不回收，補 10,000 列後才降到 16.43 MB；歸檔並 drop 2026-08 後降到 13.16 MB。數值為 2026-12-07 在 testdb v25.4.0-0 的實測。</desc>
+  <desc id="d">七個月份、210 萬列的分區表：DROP_PARTITIONS 同一個陳述句就讓 used_bytes 由 22.87 MB 降到 19.61 MB；DELETE 同月份 30 萬列則留下 3.27 MB 容器與 0.30 MB delete vector，mergeout 因無合併對象而不回收，補 10,000 列後才降到 16.43 MB；歸檔並 drop 2026-08 後降到 13.16 MB。數值為 2026-12-07 在 testdb v25.4.0-0 的實測。</desc>
   <style>
     .bg { fill: #f7f9fc; }
     .box { fill: #ffffff; stroke: #c9d4e3; stroke-width: 1.5; }
