@@ -1,13 +1,13 @@
 # 文章產線進度
 
 > 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`、`_scheduler/vertica-series-4.json`。
-> 更新時間：2026-12-07 05:13（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
+> 更新時間：2026-12-08 05:14（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
 
 排程：每天 05:00 產下一篇（中英文各一），完成後 commit + push；週日 20:00 另檢查官方公告。
 
-**總進度：33/40**，剩 7 篇。
+**總進度：34/40**，剩 6 篇。
 
-下一篇：**時區與時間欄位實戰：TIMESTAMPTZ、AT TIME ZONE 與 UTC 邊界**（vertica-timezone-timestamptz-pitfalls，預計 2026-12-08）
+下一篇：**Python UDx 進階：用 UDL 把外部資料源接進 Vertica**（vertica-python-udl-source-sink，預計 2026-12-09）
 
 
 ## vertica-tips-8-articles（8/8）
@@ -55,7 +55,7 @@
 | 9 | [Vertica 25.4 → 26.x 升級 SOP：前置檢查、執行順序與回滾條件](https://achi0012.github.io/vertica-tips/2026/11/vertica-upgrade-26x-sop/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/11/vertica-upgrade-26x-sop/) | 2026-12-01 | ✅ |
 | 10 | [Vertica 監控整合：Prometheus exporter 與 Grafana 儀表板設計](https://achi0012.github.io/vertica-tips/2026/12/vertica-prometheus-grafana-monitoring/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-prometheus-grafana-monitoring/) | 2026-12-02 | ✅ |
 
-## vertica-series-4（5/12）
+## vertica-series-4（6/12）
 
 | # | 中文標題 | English | 日期 | 狀態 |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@
 | 3 | [COPY 載入失敗怎麼辦：REJECTED、exceptions 表與壞檔復原](https://achi0012.github.io/vertica-tips/2026/12/vertica-copy-error-handling-rejected/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-copy-error-handling-rejected/) | 2026-12-05 | ✅ |
 | 4 | [Live Aggregate 與 Pre-join Projection：讓 GROUP BY 愈跑愈快](https://achi0012.github.io/vertica-tips/2026/12/vertica-live-aggregate-prejoin-projection/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-live-aggregate-prejoin-projection/) | 2026-12-06 | ✅ |
 | 5 | [分區生命週期管理：自動新增、歸檔到下線的完整流程](https://achi0012.github.io/vertica-tips/2026/12/vertica-partition-lifecycle-archive/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-partition-lifecycle-archive/) | 2026-12-07 | ✅ |
-| 6 | 時區與時間欄位實戰：TIMESTAMPTZ、AT TIME ZONE 與 UTC 邊界 | — | 預計 12-08 | ⬜ |
+| 6 | [時區與時間欄位實戰：TIMESTAMPTZ、AT TIME ZONE 與 UTC 邊界](https://achi0012.github.io/vertica-tips/2026/12/vertica-timezone-timestamptz-pitfalls/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-timezone-timestamptz-pitfalls/) | 2026-12-08 | ✅ |
 | 7 | Python UDx 進階：用 UDL 把外部資料源接進 Vertica | — | 預計 12-09 | ⬜ |
 | 8 | 磁碟快滿了怎麼辦：ROS pushback、水位判讀與空間回收順序 | — | 預計 12-10 | ⬜ |
 | 9 | EON 的節點間通訊與網路排查：節點看起來活著，叢集卻在互相等 | — | 預計 12-11 | ⬜ |

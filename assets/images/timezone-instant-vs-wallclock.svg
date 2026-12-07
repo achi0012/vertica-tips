@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" role="img" aria-labelledby="tzTitle tzDesc">
+  <title id="tzTitle">同一個時間點：TIMESTAMP 與 TIMESTAMPTZ 在三個 session 下的長相</title>
+  <desc id="tzDesc">TIMESTAMP 只存牆上時間，三個 session 印出相同值；TIMESTAMPTZ 存 UTC 絕對時間，ROC、UTC、New York 三個 session 顯示三種日期。下方為 25.4.0-0 實測的分組與日報差異。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f5f7fa; stroke: #c9d3e0; stroke-width: 1.2; }
+    .band { fill: #fff8ec; stroke: #e3c48f; stroke-width: 1.2; }
+    .h { font: 600 15px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #1f2d3d; }
+    .t { font: 400 13px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #33475b; }
+    .m { font: 400 14px "DejaVu Sans Mono","Menlo",monospace; fill: #0b3d63; }
+    .ms { font: 400 12px "DejaVu Sans Mono","Menlo",monospace; fill: #0b3d63; }
+    .n { font: 400 12px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #6b7c93; }
+    .k { font: 600 13px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #b45309; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="820" height="400"/>
+  <text class="h" x="20" y="30">同一個時間點，兩種欄位、三種 session：TIMESTAMP 與 TIMESTAMPTZ（25.4.0-0 實測）</text>
+
+  <!-- Panel A -->
+  <rect class="box" x="20" y="50" width="375" height="222" rx="6"/>
+  <text class="h" x="36" y="76">TIMESTAMP：只存牆上時間</text>
+  <text class="m" x="36" y="108">2026-01-01 03:00:00</text>
+  <text class="t" x="36" y="140">ROC (UTC+8) → 03:00:00</text>
+  <text class="t" x="36" y="166">UTC → 03:00:00</text>
+  <text class="t" x="36" y="192">America/New_York → 03:00:00</text>
+  <text class="n" x="36" y="224">三個 session 印出來完全相同，</text>
+  <text class="n" x="36" y="244">但它們不代表同一個瞬間。</text>
+
+  <!-- Panel B -->
+  <rect class="box" x="425" y="50" width="375" height="222" rx="6"/>
+  <text class="h" x="441" y="76">TIMESTAMPTZ：存絕對時間（UTC）</text>
+  <text class="m" x="441" y="108">2025-12-31 19:00:00 +00</text>
+  <text class="t" x="441" y="140">ROC (UTC+8) → 2026-01-01 03:00</text>
+  <text class="t" x="441" y="166">UTC → 2025-12-31 19:00</text>
+  <text class="t" x="441" y="192">America/New_York → 2025-12-31 14:00</text>
+  <text class="n" x="441" y="224">同一筆資料，換一個 session</text>
+  <text class="n" x="441" y="244">就換一個日期。</text>
+
+  <!-- Bottom band -->
+  <rect class="band" x="20" y="288" width="780" height="92" rx="6"/>
+  <text class="k" x="36" y="313">實測差異</text>
+  <text class="t" x="36" y="336">24 筆台北跨年（每小時一筆），UTC session 用 extract(year) 分組：2025 = 8 筆、2026 = 16 筆</text>
+  <text class="t" x="36" y="358">10 筆 2026-12-07 的事件，UTC session 用 ts_tz::date 分組：12-06 = 6 筆、12-07 = 4 筆</text>
+  <text class="t" x="36" y="380">05:00 的「昨日日報」：UTC session 回 6 筆，台北 session 回 10 筆</text>
+</svg>
