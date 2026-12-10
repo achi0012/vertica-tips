@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" role="img" aria-labelledby="udlTitle udlDesc">
+  <title id="udlTitle">UDL 三段管線：source 只能 C++／Java，filter 與 parser 可以用 Python</title>
+  <desc id="udlDesc">COPY 的 UDL 由 UDSource、UDFilter、UDParser 三段組成。25.4.0-0 的 Python SDK 只有 FilterFactory 與 ParserFactory，沒有 UDSource，所以 source 必須用 C++ 或 Java。圖上數字為本次實測：200,000 列、21.5 MB 的 JSON Lines 經 HTTP 與 gzip 解壓後，端到端 1.96 秒。</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f5f7fa; stroke: #c9d3e0; stroke-width: 1.2; }
+    .cpp { fill: #fdf3e7; stroke: #d9a066; stroke-width: 1.2; }
+    .h { font: 600 15px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #1f2d3d; }
+    .b { font: 600 15px "DejaVu Sans Mono","Menlo",monospace; fill: #1f2d3d; }
+    .t { font: 400 13px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #33475b; }
+    .ms { font: 400 12px "DejaVu Sans Mono","Menlo",monospace; fill: #0b3d63; }
+    .n { font: 400 12px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #6b7c93; }
+    .badge { font: 600 12px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; fill: #b45309; }
+    .arrow { stroke: #8fa3b8; stroke-width: 1.4; fill: none; }
+    .head { fill: #8fa3b8; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="820" height="320"/>
+  <text class="h" x="20" y="30">UDL 三段管線：source 只能 C++／Java，filter 與 parser 可以用 Python（25.4.0-0 實測）</text>
+
+  <text class="badge" x="30" y="60">① 抓取</text>
+  <text class="badge" x="234" y="60">② 解壓</text>
+  <text class="badge" x="438" y="60">③ 解析</text>
+  <text class="badge" x="642" y="60">④ 落地</text>
+
+  <rect class="cpp" x="20" y="70" width="180" height="96" rx="6"/>
+  <text class="b" x="110" y="99" text-anchor="middle">UDSource</text>
+  <text class="t" x="110" y="121" text-anchor="middle">C++／Java</text>
+  <text class="ms" x="110" y="143" text-anchor="middle">http_source()</text>
+
+  <rect class="box" x="224" y="70" width="180" height="96" rx="6"/>
+  <text class="b" x="314" y="99" text-anchor="middle">UDFilter</text>
+  <text class="t" x="314" y="121" text-anchor="middle">Python 可用</text>
+  <text class="ms" x="314" y="143" text-anchor="middle">gzip_in()</text>
+
+  <rect class="box" x="428" y="70" width="180" height="96" rx="6"/>
+  <text class="b" x="518" y="99" text-anchor="middle">UDParser</text>
+  <text class="t" x="518" y="121" text-anchor="middle">Python 可用</text>
+  <text class="ms" x="518" y="143" text-anchor="middle">json_line()</text>
+
+  <rect class="box" x="632" y="70" width="168" height="96" rx="6"/>
+  <text class="b" x="716" y="99" text-anchor="middle">Vertica 表</text>
+  <text class="t" x="716" y="121" text-anchor="middle">200,000 列</text>
+  <text class="ms" x="716" y="143" text-anchor="middle">2.56 MB</text>
+
+  <path class="arrow" d="M200 118 H218"/>
+  <path class="head" d="M224 118 l-7 -4 v8 z"/>
+  <path class="arrow" d="M404 118 H422"/>
+  <path class="head" d="M428 118 l-7 -4 v8 z"/>
+  <path class="arrow" d="M608 118 H626"/>
+  <path class="head" d="M632 118 l-7 -4 v8 z"/>
+
+  <text class="n" x="110" y="196" text-anchor="middle">Python 沒有這個階段</text>
+  <text class="n" x="314" y="196" text-anchor="middle">21.5 MB → 3.1 MB</text>
+  <text class="n" x="314" y="216" text-anchor="middle">解壓 +73 ms（+3.9%）</text>
+  <text class="n" x="518" y="196" text-anchor="middle">端到端 1.96 s</text>
+  <text class="n" x="518" y="216" text-anchor="middle">10.2 萬列／秒</text>
+  <text class="n" x="716" y="196" text-anchor="middle">8.4× 壓縮</text>
+
+  <text class="n" x="410" y="262" text-anchor="middle">同一批 200,000 列：原生 CSV parser 0.17 s（115 萬列／秒），Python parser 慢 11.2 倍</text>
+  <text class="n" x="410" y="286" text-anchor="middle">純 Python 解析同檔案 0.68 s；其餘 1.27 s 為 fenced process 與資料搬移成本</text>
+</svg>
