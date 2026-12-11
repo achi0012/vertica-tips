@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 54 篇中文文章，均有對應英文版。
+目前共 55 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -79,6 +79,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [分區生命週期管理：DROP 一句話還回 3.27 MB，DELETE 卡住同樣的 3.27 MB](/_posts/2026-12-07-vertica-partition-lifecycle-archive.md)
 - [時區與時間欄位實戰：同一支 05:00 日報，UTC session 只報 6 筆、少算 8 小時](/_posts/2026-12-08-vertica-timezone-timestamptz-pitfalls.md)
 - [Python UDL 實戰：source 得用 C++ 寫，parser 才是 Python 的主場（20 萬列 1.94 秒）](/_posts/2026-12-10-vertica-python-udl-source-sink.md)
+- [磁碟剩 22% 的處置順序：PURGE 8.8 毫秒還回 881 KB，mergeout 等了 5 分鐘沒動](/_posts/2026-12-12-vertica-disk-pressure-ros-pushback.md)
 
 ### English Versions
 
@@ -133,6 +134,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Partition Lifecycle Management: One DROP Returns 3.27 MB, One DELETE Holds the Same 3.27 MB](/_en/2026-12-07-vertica-partition-lifecycle-archive.md)
 - [Time Zones in Vertica: The Same 05:00 Report Returns 6 Rows From a UTC Session and 10 From Taipei](/_en/2026-12-08-vertica-timezone-timestamptz-pitfalls.md)
 - [Advanced Python UDx: The Source Has to Be C++, and That Is Where the Parser Wins](/_en/2026-12-10-vertica-python-udl-source-sink.md)
+- [At 22% Free Disk: PURGE Returns 881 KB in 8.8 ms While mergeout Sits Still](/_en/2026-12-12-vertica-disk-pressure-ros-pushback.md)
 
 ## 本機開發
 
