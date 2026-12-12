@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="402" viewBox="0 0 820 402" role="img" aria-label="EON 三條資料路徑：client 經 5433 進入任一節點，節點之間用 spread 4803 傳控制訊息、5434 傳資料，depot 與 communal storage 之間用 S3 上傳與取回；本機 3 節點、4 shard、6 個 subscription、1,487 個 container">
+  <style>
+    .title { font: 700 17px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .box-title { font: 700 13px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .body { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #3d4652; }
+    .mono { font: 400 11.5px "SFMono-Regular", Menlo, Consolas, monospace; fill: #3d4652; }
+    .lbl { font: 600 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #2f6fed; }
+    .note { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .conn { stroke: #8a94a3; stroke-width: 1.4; fill: none; }
+    .arrow { stroke: #8a94a3; stroke-width: 1.4; fill: #8a94a3; }
+    .dash { stroke: #c2762a; stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; }
+    .arrowd { stroke: #c2762a; stroke-width: 1.3; fill: #c2762a; }
+  </style>
+
+  <rect x="0" y="0" width="820" height="402" fill="#ffffff"/>
+  <text class="title" x="16" y="28">EON 的三條路徑：控制走 spread、資料走 5434、冷資料回 communal</text>
+
+  <!-- client -->
+  <rect x="300" y="46" width="220" height="58" rx="9" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="box-title" x="314" y="68">Client（vsql / driver）</text>
+  <text class="mono" x="314" y="90">192.168.100.9 → 1533/2533/3533</text>
+
+  <!-- client to node -->
+  <line class="conn" x1="410" y1="104" x2="410" y2="140"/>
+  <polygon class="arrow" points="410,148 405,138 415,138"/>
+  <text class="lbl" x="420" y="128">5433（連到哪台由入口決定）</text>
+
+  <!-- nodes -->
+  <rect x="40" y="150" width="180" height="104" rx="9" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="box-title" x="54" y="172">node0001</text>
+  <text class="mono" x="54" y="192">10.89.10.11</text>
+  <text class="body" x="54" y="212">depot 504 個 container</text>
+  <text class="body" x="54" y="232">replica · segment0001</text>
+  <text class="body" x="54" y="250">角色：initiator（本次查詢）</text>
+
+  <rect x="320" y="150" width="180" height="104" rx="9" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="box-title" x="334" y="172">node0002</text>
+  <text class="mono" x="334" y="192">10.89.10.12</text>
+  <text class="body" x="334" y="212">depot 505 個 container</text>
+  <text class="body" x="334" y="232">segment0002</text>
+  <text class="body" x="334" y="250">角色：executor</text>
+
+  <rect x="600" y="150" width="180" height="104" rx="9" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="box-title" x="614" y="172">node0003</text>
+  <text class="mono" x="614" y="192">10.89.10.13</text>
+  <text class="body" x="614" y="212">depot 478 個 container</text>
+  <text class="body" x="614" y="232">segment0003</text>
+  <text class="body" x="614" y="250">角色：executor</text>
+
+  <!-- node to node: spread (upper) -->
+  <line class="dash" x1="220" y1="178" x2="320" y2="178"/>
+  <polygon class="arrowd" points="220,178 230,174 230,182"/>
+  <polygon class="arrowd" points="320,178 310,174 310,182"/>
+  <line class="dash" x1="500" y1="178" x2="600" y2="178"/>
+  <polygon class="arrowd" points="500,178 510,174 510,182"/>
+  <polygon class="arrowd" points="600,178 590,174 590,182"/>
+  <text class="note" x="228" y="170">spread 4803</text>
+  <text class="note" x="508" y="170">spread 4803</text>
+
+  <!-- node to node: p2p (lower) -->
+  <line class="conn" x1="220" y1="222" x2="320" y2="222"/>
+  <polygon class="arrow" points="220,222 230,218 230,226"/>
+  <polygon class="arrow" points="320,222 310,218 310,226"/>
+  <line class="conn" x1="500" y1="222" x2="600" y2="222"/>
+  <polygon class="arrow" points="500,222 510,218 510,226"/>
+  <polygon class="arrow" points="600,222 590,218 590,226"/>
+  <text class="note" x="232" y="240">p2p 5434</text>
+  <text class="note" x="512" y="240">p2p 5434</text>
+
+  <!-- communal -->
+  <rect x="250" y="300" width="320" height="56" rx="9" fill="#f4f8ff" stroke="#b7cdf5"/>
+  <text class="box-title" x="264" y="322">communal storage</text>
+  <text class="mono" x="264" y="344">s3://verticadb/eondb</text>
+
+  <line class="conn" x1="130" y1="254" x2="300" y2="304"/>
+  <polygon class="arrow" points="305,306 294,300 296,308"/>
+  <line class="conn" x1="410" y1="254" x2="410" y2="296"/>
+  <polygon class="arrow" points="410,304 405,294 415,294"/>
+  <line class="conn" x1="690" y1="254" x2="520" y2="304"/>
+  <polygon class="arrow" points="515,306 526,300 524,308"/>
+  <text class="note" x="150" y="286">depot ↔ communal</text>
+  <text class="note" x="430" y="286">depot ↔ communal</text>
+
+  <text class="note" x="16" y="384">實測：3 節點 / 4 shard / 6 個 subscription 全 ACTIVE；depot_fetches 30 筆，2.4 MB 花 3 ms（≈0.8 GB/s）＝走本機網路，不是 S3</text>
+</svg>
