@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 56 篇中文文章，均有對應英文版。
+目前共 58 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -81,6 +81,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Python UDL 實戰：source 得用 C++ 寫，parser 才是 Python 的主場（20 萬列 1.94 秒）](/_posts/2026-12-10-vertica-python-udl-source-sink.md)
 - [磁碟剩 22% 的處置順序：PURGE 8.8 毫秒還回 881 KB，mergeout 等了 5 分鐘沒動](/_posts/2026-12-12-vertica-disk-pressure-ros-pushback.md)
 - [EON 的節點間通訊與網路排查：節點看起來活著，叢集卻在互相等](/_posts/2026-12-13-vertica-node-communication-network.md)
+- [EON 的 depot 深度解析：1,947 個檔案、978 次 eviction 背後在做什麼](/_posts/2026-12-14-vertica-eon-depot-eviction-hit-rate.md)
 
 ### English Versions
 
@@ -137,6 +138,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Advanced Python UDx: The Source Has to Be C++, and That Is Where the Parser Wins](/_en/2026-12-10-vertica-python-udl-source-sink.md)
 - [At 22% Free Disk: PURGE Returns 881 KB in 8.8 ms While mergeout Sits Still](/_en/2026-12-12-vertica-disk-pressure-ros-pushback.md)
 - [Node-to-Node Communication in EON: When Nodes Are Alive but the Cluster Is Waiting](/_en/2026-12-13-vertica-node-communication-network.md)
+- [Inside the EON Depot: 1,947 Cached Files and 978 Evictions](/_en/2026-12-14-vertica-eon-depot-eviction-hit-rate.md)
 
 ## 本機開發
 

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" role="img" aria-labelledby="t d">
+  <title id="t">EON depot 的三層與本機實測數字</title>
+  <desc id="d">節點 ROS 寫入後上傳 communal S3，depot 作為本機快取；本機 3 節點各 3.74 GiB、上限 527.48 GiB、使用率 0.709%，978 次 eviction 全部來自 DROP OBJECT。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c8b9a"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK TC", "Noto Sans CJK SC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+      .h { font-size: 15px; font-weight: 600; fill: #10222f; }
+      .b { font-size: 12.5px; fill: #1d3947; }
+      .s { font-size: 12px; fill: #4a6270; }
+      .lbl { font-size: 12px; fill: #4a6270; }
+      .num { font-size: 13px; font-weight: 600; fill: #0b5d7a; }
+      .box { fill: #f3f7fa; stroke: #9fb3c2; stroke-width: 1.2; rx: 8; }
+      .box2 { fill: #eef6ee; stroke: #96b79a; stroke-width: 1.2; rx: 8; }
+      .box3 { fill: #fdf5ec; stroke: #c9a883; stroke-width: 1.2; rx: 8; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="420" fill="#ffffff"/>
+  <text x="16" y="26" class="h">EON depot 的三層與本機實測（v25.4.0-0 · 3 節點 · K-Safe=0）</text>
+
+  <!-- 節點本機 ROS -->
+  <g data-box="16,52,244,150">
+    <rect x="16" y="52" width="244" height="150" class="box"/>
+    <text x="28" y="76" class="h" style="font-size:14px">節點本機資料碟</text>
+    <text x="28" y="98" class="b">ROS（DATA,TEMP）</text>
+    <text x="28" y="118" class="b">1,409 containers</text>
+    <text x="28" y="138" class="b">11.99 GB</text>
+    <text x="28" y="160" class="s">寫入先落這裡（WOS→ROS）</text>
+    <text x="28" y="180" class="s">Delete Vectors：0</text>
+  </g>
+
+  <!-- depot -->
+  <g data-box="300,42,248,170">
+    <rect x="300" y="42" width="248" height="170" class="box2"/>
+    <text x="312" y="66" class="h" style="font-size:14px">depot（本機快取）</text>
+    <text x="312" y="88" class="b">1,947 個檔案</text>
+    <text x="312" y="108" class="b">12.05 GB（3.74 GiB／節點）</text>
+    <text x="312" y="128" class="b">上限 527.48 GiB（60%）</text>
+    <text x="312" y="150" class="num">使用率 0.709%</text>
+    <text x="312" y="172" class="s">覆蓋全部 1,409 個 container</text>
+    <text x="312" y="192" class="s">pinned 檔案：0</text>
+  </g>
+
+  <!-- communal -->
+  <g data-box="592,52,212,150">
+    <rect x="592" y="52" width="212" height="150" class="box3"/>
+    <text x="604" y="76" class="h" style="font-size:14px">communal S3</text>
+    <text x="604" y="98" class="b">s3://verticadb/eondb</text>
+    <text x="604" y="120" class="b">上傳 2,895 次</text>
+    <text x="604" y="140" class="b">累計 77.01 GB</text>
+    <text x="604" y="162" class="s">失敗：0</text>
+    <text x="604" y="182" class="s">近 7 日僅 153 檔</text>
+  </g>
+
+  <!-- 上傳箭頭 depot -> communal -->
+  <line x1="548" y1="96" x2="588" y2="96" stroke="#7c8b9a" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="551" y="86" class="lbl" style="font-size:11px">上傳</text>
+
+  <!-- fetch 箭頭 communal -> depot -->
+  <line x1="588" y1="150" x2="552" y2="150" stroke="#7c8b9a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="551" y="170" class="lbl" style="font-size:11px">fetch 30</text>
+
+  <!-- 查詢讀取 ROS -> depot -->
+  <line x1="260" y1="120" x2="296" y2="120" stroke="#7c8b9a" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="252" y="112" class="lbl" style="font-size:11px">查詢</text>
+
+  <!-- eviction 區塊 -->
+  <g data-box="16,244,788,74">
+    <rect x="16" y="244" width="788" height="74" fill="#fbf1f1" stroke="#c99a9a" stroke-width="1.2" rx="8"/>
+    <text x="30" y="268" class="h" style="font-size:14px">eviction：978 次，64.96 GB</text>
+    <text x="330" y="268" class="b">reason 全部是 DROP OBJECT</text>
+    <text x="30" y="290" class="b">單檔最大 14,876,718,208 bytes（13.86 GiB）</text>
+    <text x="330" y="290" class="b">808 檔小於 1 MB；174 檔從未被讀過</text>
+    <text x="30" y="309" class="s">17 個有紀錄的日子、平均 57.5 次／日 — 沒有一次是「容量滿了」觸發</text>
+  </g>
+
+  <!-- 註腳 -->
+  <g data-box="16,332,788,76">
+    <text x="16" y="352" class="b">讀取路徑：查詢 → depot（命中）→ 沒有命中才回 communal。</text>
+    <text x="16" y="372" class="b">本機 12-12 22:25 重啟後 fetch requests = 0，lookup 命中 21／21（每次查詢每節點）。</text>
+    <text x="16" y="392" class="s">數字為 2026-12-14 實測：v_monitor.depot_sizes / depot_files / depot_evictions / depot_uploads，以及 /v1/metrics。</text>
+  </g>
+</svg>
