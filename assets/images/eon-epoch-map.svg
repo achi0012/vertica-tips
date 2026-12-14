@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470" role="img" aria-labelledby="t d">
+  <title id="t">EON epoch map 與 grooming 的本機實測</title>
+  <desc id="d">本機 3 節點 EON（v25.4.0-0）：current epoch 666、AHM 與 LGE 都是 665，v_catalog.epochs 只有 epoch 665 一列。1,436 個 storage container 仍標記 epoch 10 到 665，共 11.99 GB。AT EPOCH 660 回 ERROR 3183。Manage Epoch 與 Advance AHM 每 3 分鐘執行一次。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK TC", "Noto Sans CJK SC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+      .h { font-size: 15px; font-weight: 600; fill: #10222f; }
+      .hh { font-size: 13.5px; font-weight: 600; fill: #10222f; }
+      .b { font-size: 12px; fill: #1d3947; }
+      .s { font-size: 12px; fill: #4a6270; }
+      .num { font-size: 12.5px; font-weight: 600; fill: #0b5d7a; }
+      .err { font-size: 12.5px; font-weight: 600; fill: #a23b3b; }
+      .box { fill: #f3f7fa; stroke: #9fb3c2; stroke-width: 1.2; rx: 8; }
+      .old { fill: #eef1f4; stroke: #b3bfc9; stroke-width: 1.2; }
+      .mid { fill: #dcecf5; stroke: #7fa8bd; stroke-width: 1.4; }
+      .new { fill: #e3f2e4; stroke: #8bb38f; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="470" fill="#ffffff"/>
+  <text x="16" y="26" class="h">EON epoch map 與 grooming：本機實測（v25.4.0-0 · 3 節點 · K-Safe=0）</text>
+
+  <!-- 時間軸標題 -->
+  <text x="30" y="54" class="s">v_catalog.epochs 只保留 epoch map 裡的 closed epochs：AHM 到 latest epoch。</text>
+
+  <!-- 舊 epoch 區段 -->
+  <g data-box="30,64,470,58">
+    <rect x="30" y="64" width="470" height="58" class="old"/>
+    <text x="42" y="86" class="hh">epoch 10–664（已從 epoch map 修剪）</text>
+    <text x="42" y="106" class="b">但資料列與 container 仍帶著這些 epoch 編號</text>
+  </g>
+
+  <!-- epoch 665 -->
+  <g data-box="510,64,132,58">
+    <rect x="510" y="64" width="132" height="58" class="mid"/>
+    <text x="522" y="86" class="hh">epoch 665</text>
+    <text x="522" y="106" class="b">唯一 1 列（closed）</text>
+  </g>
+
+  <!-- epoch 666 -->
+  <g data-box="650,64,140,58">
+    <rect x="650" y="64" width="140" height="58" class="new"/>
+    <text x="662" y="86" class="hh">epoch 666</text>
+    <text x="662" y="106" class="b">current（open）</text>
+  </g>
+
+  <!-- 錯誤示範 -->
+  <text x="30" y="146" class="err">AT EPOCH 660 → ERROR 3183: Epochs prior to [665] do not exist</text>
+  <text x="30" y="165" class="s">AT TIME 要落在 2026-12-14 20:05:38 UTC 這一點；早於或晚於都回 ERROR 3185。</text>
+
+  <!-- 三個資訊盒 -->
+  <g data-box="30,182,245,150">
+    <rect x="30" y="182" width="245" height="150" class="box"/>
+    <text x="42" y="205" class="hh">三個里程碑（SYSTEM）</text>
+    <text x="42" y="227" class="b">current_epoch：666（open）</text>
+    <text x="42" y="247" class="b">ahm_epoch：665</text>
+    <text x="42" y="267" class="b">last_good_epoch：665</text>
+    <text x="42" y="287" class="s">get_last_good_epoch()：666</text>
+    <text x="42" y="307" class="s">HistoryRetentionTime = 0</text>
+    <text x="42" y="323" class="s">HistoryRetentionEpochs = -1</text>
+  </g>
+
+  <g data-box="287,182,245,150">
+    <rect x="287" y="182" width="245" height="150" class="box"/>
+    <text x="299" y="205" class="hh">資料沒有被修剪</text>
+    <text x="299" y="227" class="b">storage_containers：1,436 列</text>
+    <text x="299" y="247" class="b">相異 start_epoch：266 個</text>
+    <text x="299" y="267" class="b">編號範圍：10–665</text>
+    <text x="299" y="287" class="b">used_bytes 合計：11.99 GB</text>
+    <text x="299" y="307" class="s">最大投影的 container 在 epoch 194</text>
+    <text x="299" y="323" class="s">partition_columns_super：10.08 億列</text>
+  </g>
+
+  <g data-box="544,182,246,150">
+    <rect x="544" y="182" width="246" height="150" class="box"/>
+    <text x="556" y="205" class="hh">歷史查詢視窗只剩 1 個 epoch</text>
+    <text x="556" y="227" class="b">AT EPOCH 665 → 5,000,000 列</text>
+    <text x="556" y="247" class="b">AT EPOCH LATEST → 5,000,000 列</text>
+    <text x="556" y="267" class="s">AT EPOCH 660 → ERROR 3183</text>
+    <text x="556" y="287" class="s">AT TIME 17:30 → ERROR 3185</text>
+    <text x="556" y="307" class="s">早於 earliest epoch time</text>
+    <text x="556" y="323" class="s">20:05:38.066841+00</text>
+  </g>
+
+  <!-- 底部 grooming -->
+  <g data-box="30,346,760,108">
+    <rect x="30" y="346" width="760" height="108" fill="#fbf6ee" stroke="#c9a883" stroke-width="1.2" rx="8"/>
+    <text x="42" y="369" class="hh">grooming 的心跳與成本（近 24 小時，v_monitor.transactions）</text>
+    <text x="42" y="391" class="b">Manage Epoch：480 次 · 平均 3.94 ms · 最大 19.50 ms</text>
+    <text x="438" y="391" class="b">Manage Epochs: Advance AHM：480 次 · 平均 1.61 ms</text>
+    <text x="42" y="413" class="b">AdvanceAHMInterval = 180 秒 → 每 3 分鐘一輪，全部在 node0001 執行</text>
+    <text x="42" y="435" class="s">EON communal catalog：sync 版本 3,721、earliest_checkpoint_version 1,734（相差 1,987 版）；CatalogSyncInterval = 5 minutes</text>
+  </g>
+</svg>

@@ -1,13 +1,13 @@
 # 文章產線進度
 
 > 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`、`_scheduler/vertica-series-4.json`。
-> 更新時間：2026-12-14 05:13（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
+> 更新時間：2026-12-15 05:15（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
 
 排程：每天 05:00 產下一篇（中英文各一），完成後 commit + push；週日 20:00 另檢查官方公告。
 
-**總進度：38/40**，剩 2 篇。
+**總進度：39/40**，剩 1 篇。
 
-下一篇：**EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了**（vertica-eon-epoch-grooming，預計 2026-12-15）
+下一篇：**EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔**（vertica-eon-rebalance-resharding，預計 2026-12-16）
 
 
 ## vertica-tips-8-articles（8/8）
@@ -55,7 +55,7 @@
 | 9 | [Vertica 25.4 → 26.x 升級 SOP：前置檢查、執行順序與回滾條件](https://achi0012.github.io/vertica-tips/2026/11/vertica-upgrade-26x-sop/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/11/vertica-upgrade-26x-sop/) | 2026-12-01 | ✅ |
 | 10 | [Vertica 監控整合：Prometheus exporter 與 Grafana 儀表板設計](https://achi0012.github.io/vertica-tips/2026/12/vertica-prometheus-grafana-monitoring/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-prometheus-grafana-monitoring/) | 2026-12-02 | ✅ |
 
-## vertica-series-4（10/12）
+## vertica-series-4（11/12）
 
 | # | 中文標題 | English | 日期 | 狀態 |
 |---|---|---|---|---|
@@ -69,5 +69,5 @@
 | 8 | [磁碟快滿了怎麼辦：ROS pushback、水位判讀與空間回收順序](https://achi0012.github.io/vertica-tips/2026/12/vertica-disk-pressure-ros-pushback/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-disk-pressure-ros-pushback/) | 2026-12-12 | ✅ |
 | 9 | [EON 的節點間通訊與網路排查：節點看起來活著，叢集卻在互相等](https://achi0012.github.io/vertica-tips/2026/12/vertica-node-communication-network/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-node-communication-network/) | 2026-12-13 | ✅ |
 | 10 | [EON 的 depot 深度解析：1,951 個檔案、693 次 eviction 背後在做什麼](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-depot-eviction-hit-rate/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-depot-eviction-hit-rate/) | 2026-12-14 | ✅ |
-| 11 | EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了 | — | 預計 12-15 | ⬜ |
+| 11 | [EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-epoch-grooming/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-epoch-grooming/) | 2026-12-15 | ✅ |
 | 12 | EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔 | — | 預計 12-16 | ⬜ |

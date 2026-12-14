@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 58 篇中文文章，均有對應英文版。
+目前共 59 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -82,6 +82,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [磁碟剩 22% 的處置順序：PURGE 8.8 毫秒還回 881 KB，mergeout 等了 5 分鐘沒動](/_posts/2026-12-12-vertica-disk-pressure-ros-pushback.md)
 - [EON 的節點間通訊與網路排查：節點看起來活著，叢集卻在互相等](/_posts/2026-12-13-vertica-node-communication-network.md)
 - [EON 的 depot 深度解析：1,947 個檔案、978 次 eviction 背後在做什麼](/_posts/2026-12-14-vertica-eon-depot-eviction-hit-rate.md)
+- [EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了](/_posts/2026-12-15-vertica-eon-epoch-grooming.md)
 
 ### English Versions
 
@@ -139,6 +140,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [At 22% Free Disk: PURGE Returns 881 KB in 8.8 ms While mergeout Sits Still](/_en/2026-12-12-vertica-disk-pressure-ros-pushback.md)
 - [Node-to-Node Communication in EON: When Nodes Are Alive but the Cluster Is Waiting](/_en/2026-12-13-vertica-node-communication-network.md)
 - [Inside the EON Depot: 1,947 Cached Files and 978 Evictions](/_en/2026-12-14-vertica-eon-depot-eviction-hit-rate.md)
+- [Epochs and Grooming in EON: Why Only One Epoch Remains](/_en/2026-12-15-vertica-eon-epoch-grooming.md)
 
 ## 本機開發
 
