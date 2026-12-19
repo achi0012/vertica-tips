@@ -1,13 +1,13 @@
 # 文章產線進度
 
-> 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`、`_scheduler/vertica-series-4.json`。
-> 更新時間：2026-12-16 05:14（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
+> 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`、`_scheduler/vertica-series-4.json`、`_scheduler/vertica-series-5.json`。
+> 更新時間：2026-12-19 09:39（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
 
 排程：每天 05:00 產下一篇（中英文各一），完成後 commit + push；週日 20:00 另檢查官方公告。
 
-**總進度：40/40**，剩 0 篇。
+**總進度：40/53**，剩 13 篇。
 
-全部完成。
+下一篇：**Vertica Join 策略解讀：什麼時候廣播、什麼時候分段、EXPLAIN 上哪裡看**（vertica-join-strategies-explain，預計 2026-12-20）
 
 
 ## vertica-tips-8-articles（8/8）
@@ -71,3 +71,21 @@
 | 10 | [EON 的 depot 深度解析：1,951 個檔案、693 次 eviction 背後在做什麼](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-depot-eviction-hit-rate/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-depot-eviction-hit-rate/) | 2026-12-14 | ✅ |
 | 11 | [EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-epoch-grooming/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-epoch-grooming/) | 2026-12-15 | ✅ |
 | 12 | [EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-rebalance-resharding/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-rebalance-resharding/) | 2026-12-16 | ✅ |
+
+## vertica-series-5（0/13）
+
+| # | 中文標題 | English | 日期 | 狀態 |
+|---|---|---|---|---|
+| 1 | Vertica Join 策略解讀：什麼時候廣播、什麼時候分段、EXPLAIN 上哪裡看 | — | 預計 12-20 | ⬜ |
+| 2 | Vertica 資料傾斜診斷：每節點 470／482／496 個 container，差距算不算 skew | — | 預計 12-21 | ⬜ |
+| 3 | Vertica Resegmentation 實戰：改 segmentation 要付多少代價 | — | 預計 12-22 | ⬜ |
+| 4 | Vertica Sequence 與 IDENTITY：叢集上的自動遞增為什麼會跳號 | — | 預計 12-23 | ⬜ |
+| 5 | Vertica Optimizer 開關與 Hint 實戰：把查詢計畫調成你要的樣子 | — | 預計 12-24 | ⬜ |
+| 6 | Vertica 查詢記憶體超限：work area、maxquerymemorysize 與錯誤訊息怎麼讀 | — | 預計 12-25 | ⬜ |
+| 7 | Vertica 效能基準怎麼量才可信：warmup、中位數、冷熱 cache 與五個陷阱 | — | 預計 12-26 | ⬜ |
+| 8 | Vertica 查詢歷史稽核：query_requests 42.7 萬列裡找「昨晚誰在跑什麼」 | — | 預計 12-27 | ⬜ |
+| 9 | Vertica 連線池與重試：EON 三入口、逾時與斷線下的正確姿勢 | — | 預計 12-28 | ⬜ |
+| 10 | Vertica 資料磁碟加密（at-rest）與金鑰管理：能開到什麼程度 | — | 預計 12-29 | ⬜ |
+| 11 | EON 的 node subscription 變更階段：31 筆 phase 紀錄在說什麼 | — | 預計 12-30 | ⬜ |
+| 12 | EON 的 K-Safe=0 風險評估：三節點、四 shard、壞一台會怎樣 | — | 預計 12-31 | ⬜ |
+| 13 | EON 的 communal 清理與截斷狀態：為什麼 communal_cleanup_records 是 0 筆 | — | 預計 01-01 | ⬜ |
