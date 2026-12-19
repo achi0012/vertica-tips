@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="640" viewBox="0 0 820 640" role="img" aria-label="讀懂 Vertica join 計畫的三個問題：演算法、資料分佈、外側內側；本機單節點實測 JOIN HASH Cost 656、MERGEJOIN Cost 1K、BROADCAST 與 RESEGMENT 標記各 0 次">
+  <style>
+    .title { font: 700 18px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .subtitle { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .band-title { font: 700 14px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .box-title { font: 700 13px "SFMono-Regular", Menlo, Consolas, monospace; fill: #1f2328; }
+    .box-line { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #3d4753; }
+    .box-line-mono { font: 400 12px "SFMono-Regular", Menlo, Consolas, monospace; fill: #3d4753; }
+    .note { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #3d4753; }
+    .foot { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+  </style>
+
+  <rect x="0" y="0" width="820" height="640" fill="#ffffff"/>
+
+  <text class="title" x="20" y="32">讀懂 Vertica join 計畫的三個問題</text>
+  <text class="subtitle" x="20" y="54">v25.4.0-0 單節點實測：article_lab_join · 事實表 200,000 列／801,913 bytes · 維度表 2,000 列／2,168 bytes</text>
+
+  <!-- ① 演算法 -->
+  <rect x="20" y="68" width="780" height="180" rx="10" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="band-title" x="36" y="92">① 演算法：先看 JOIN 節點名稱</text>
+
+  <rect x="36" y="104" width="240" height="62" rx="6" fill="#eef7f0" stroke="#8fc7a1"/>
+  <text class="box-title" x="156" y="123" text-anchor="middle">JOIN HASH</text>
+  <text class="box-line-mono" x="156" y="142" text-anchor="middle">Cost 656 · Rows 200K</text>
+  <text class="box-line" x="156" y="159" text-anchor="middle">200,000 列 · 22.1 ms</text>
+
+  <rect x="288" y="104" width="240" height="62" rx="6" fill="#eef4ff" stroke="#8aaee8"/>
+  <text class="box-title" x="408" y="123" text-anchor="middle">JOIN MERGEJOIN</text>
+  <text class="box-line-mono" x="408" y="142" text-anchor="middle">Cost 1K · Rows 2K</text>
+  <text class="box-line" x="408" y="159" text-anchor="middle">2,000 列 · 25.9 ms</text>
+
+  <rect x="540" y="104" width="244" height="62" rx="6" fill="#fff6ec" stroke="#e2b078"/>
+  <text class="box-title" x="662" y="123" text-anchor="middle">CROSS / RANGE JOIN</text>
+  <text class="box-line-mono" x="662" y="142" text-anchor="middle">Cost 34 / 1K</text>
+  <text class="box-line" x="662" y="159" text-anchor="middle">10,000 / 200,200 列</text>
+
+  <text class="note" x="36" y="190">兩側已按 join 鍵排序（GROUPBY HASH (SORT OUTPUT)）才會走 MERGEJOIN；25.4 文件明列不支援 nested loop join，</text>
+  <text class="note" x="36" y="210">本機非等值寫法也沒有 NESTED LOOP 節點。範圍條件是 JOIN HASH + Join Filter；[RANGE JOIN] 只藏在 GraphViz 標籤。</text>
+  <text class="note" x="36" y="230">MERGEJOIN 的中位數（25.9 ms）比 JOIN HASH（22.1 ms）略高：省下的是 hash 表，掃描與聚合仍在。</text>
+
+  <!-- ② 資料分佈 -->
+  <rect x="20" y="260" width="780" height="174" rx="10" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="band-title" x="36" y="284">② 資料分佈：LOCAL、RESEGMENT、BROADCAST</text>
+
+  <rect x="36" y="296" width="240" height="62" rx="6" fill="#eef7f0" stroke="#8fc7a1"/>
+  <text class="box-title" x="156" y="315" text-anchor="middle">LOCAL</text>
+  <text class="box-line" x="156" y="334" text-anchor="middle">同 segmentation：Cost 656</text>
+  <text class="box-line" x="156" y="351" text-anchor="middle">200,000 列 · 22.4 ms</text>
+
+  <rect x="288" y="296" width="240" height="62" rx="6" fill="#f2f3f5" stroke="#c9ced6" stroke-dasharray="4 3"/>
+  <text class="box-title" x="408" y="315" text-anchor="middle">RESEGMENT</text>
+  <text class="box-line" x="408" y="334" text-anchor="middle">多節點才有這個標記</text>
+  <text class="box-line" x="408" y="351" text-anchor="middle">本機出現 0 次</text>
+
+  <rect x="540" y="296" width="244" height="62" rx="6" fill="#f2f3f5" stroke="#c9ced6" stroke-dasharray="4 3"/>
+  <text class="box-title" x="662" y="315" text-anchor="middle">BROADCAST</text>
+  <text class="box-line" x="662" y="334" text-anchor="middle">多節點才有（小表一側）</text>
+  <text class="box-line" x="662" y="351" text-anchor="middle">本機出現 0 次</text>
+
+  <text class="note" x="36" y="382">文件：計畫出現 RESEGMENT 或 BROADCAST，就代表兩側投影沒有在 join 鍵上 identically segmented。</text>
+  <text class="note" x="36" y="402">本機只有 1 個節點：所有 EXPLAIN 輸出中 BROADCAST、RESEGMENT、Execute on 都是 0 次；DISTRIB(B,B) hint 回 WARNING 6818。</text>
+  <text class="note" x="36" y="422">若在多節點：廣播 dim_customer 是 2,168 bytes／節點，重切 fact_orders 是 801,913 bytes（約 370 倍）；此為資料量比值，非網路量測。</text>
+
+  <!-- ③ 外側內側 -->
+  <rect x="20" y="446" width="780" height="170" rx="10" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="band-title" x="36" y="470">③ 外側與內側：預設由優化器決定，FORCE OUTER 可以翻轉</text>
+
+  <rect x="36" y="482" width="366" height="64" rx="6" fill="#eef4ff" stroke="#8aaee8"/>
+  <text class="box-title" x="50" y="501">預設：outer = fact_orders（200K）</text>
+  <text class="box-line" x="50" y="520">inner = dim_customer（2K，PUSHED GROUPING）</text>
+  <text class="box-line" x="50" y="537">Cost 656 · 5 次中位數 18.4 ms</text>
+
+  <rect x="418" y="482" width="366" height="64" rx="6" fill="#fff6ec" stroke="#e2b078"/>
+  <text class="box-title" x="432" y="501">EnableForceOuter=1 + FORCE OUTER 1</text>
+  <text class="box-line" x="432" y="520">outer = dim_customer；inner = fact_orders（200K）</text>
+  <text class="box-line" x="432" y="537">Cost 888（+35%）· 中位數 13.3 ms（-27%）</text>
+
+  <text class="note" x="36" y="568">同一 session 各跑 5 次。Cost 是相對成本，不是牆上時鐘：這組開關讓 Cost 高 35%，實測時間反而少 27%。</text>
+  <text class="foot" x="36" y="590">全部數字為 2026-12-19 本機實測；未執行 PROFILE，時間取自 vsql \timing on 的 First fetch。</text>
+  <text class="foot" x="36" y="608">本機僅 1 節點，廣播與重新分段的網路成本未驗證。</text>
+</svg>
