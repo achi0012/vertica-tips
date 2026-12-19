@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="Vertica 資料傾斜診斷：eondb 三節點的容器數 470／482／496 相差 5.4%，但列數只差 0.090%、bytes 只差 0.060%；31 個 container 差距來自 license_consumption_metrics_super 內部表">
+  <style>
+    .title { font: 700 18px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .subtitle { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .node { font: 700 13px "SFMono-Regular", Menlo, Consolas, monospace; fill: #1f2328; }
+    .lbl { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .val { font: 400 12px "SFMono-Regular", Menlo, Consolas, monospace; fill: #1f2328; }
+    .note { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #3d4753; }
+    .foot { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+  </style>
+
+  <rect x="0" y="0" width="820" height="400" fill="#ffffff"/>
+
+  <text class="title" x="20" y="28">Vertica 資料傾斜診斷：容器數差 5.4%，列數只差 0.09%</text>
+  <text class="subtitle" x="20" y="50">eondb · v25.4.0-0 · 3 節點 · 4 shard · 1,448 containers／1,099,952,582 列／11,987,598,320 bytes（2026-12-20 唯讀實查）</text>
+
+  <!-- Node 1 -->
+  <rect x="20" y="68" width="248" height="170" rx="8" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="node" x="144" y="92" text-anchor="middle">v_eondb_node0001</text>
+  <text class="lbl" x="32" y="120">containers</text>
+  <text class="val" x="256" y="120" text-anchor="end">470</text>
+  <text class="lbl" x="32" y="146">rows</text>
+  <text class="val" x="256" y="146" text-anchor="end">366,828,177</text>
+  <text class="lbl" x="32" y="172">used_bytes</text>
+  <text class="val" x="256" y="172" text-anchor="end">3,997,363,839</text>
+  <text class="lbl" x="32" y="198">containers &lt; 1 KB</text>
+  <text class="val" x="256" y="198" text-anchor="end">96</text>
+  <text class="lbl" x="32" y="224">license_consumption 容器</text>
+  <text class="val" x="256" y="224" text-anchor="end">17</text>
+
+  <!-- Node 2 -->
+  <rect x="283" y="68" width="248" height="170" rx="8" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="node" x="407" y="92" text-anchor="middle">v_eondb_node0002</text>
+  <text class="lbl" x="295" y="120">containers</text>
+  <text class="val" x="519" y="120" text-anchor="end">482</text>
+  <text class="lbl" x="295" y="146">rows</text>
+  <text class="val" x="519" y="146" text-anchor="end">366,627,162</text>
+  <text class="lbl" x="295" y="172">used_bytes</text>
+  <text class="val" x="519" y="172" text-anchor="end">3,995,253,707</text>
+  <text class="lbl" x="295" y="198">containers &lt; 1 KB</text>
+  <text class="val" x="519" y="198" text-anchor="end">98</text>
+  <text class="lbl" x="295" y="224">license_consumption 容器</text>
+  <text class="val" x="519" y="224" text-anchor="end">18</text>
+
+  <!-- Node 3 -->
+  <rect x="546" y="68" width="254" height="170" rx="8" fill="#fff9f2" stroke="#e2b078"/>
+  <text class="node" x="673" y="92" text-anchor="middle">v_eondb_node0003</text>
+  <text class="lbl" x="558" y="120">containers</text>
+  <text class="val" x="788" y="120" text-anchor="end">496</text>
+  <text class="lbl" x="558" y="146">rows</text>
+  <text class="val" x="788" y="146" text-anchor="end">366,497,243</text>
+  <text class="lbl" x="558" y="172">used_bytes</text>
+  <text class="val" x="788" y="172" text-anchor="end">3,994,980,774</text>
+  <text class="lbl" x="558" y="198">containers &lt; 1 KB</text>
+  <text class="val" x="788" y="198" text-anchor="end">122</text>
+  <text class="lbl" x="558" y="224">license_consumption 容器</text>
+  <text class="val" x="788" y="224" text-anchor="end">48</text>
+
+  <!-- Callout -->
+  <rect x="20" y="250" width="780" height="80" rx="8" fill="#fff6ec" stroke="#e2b078"/>
+  <text class="note" x="34" y="272">容器數 470／482／496：差 26 個（5.4%）。其中 license_consumption_metrics_super 佔 17／18／48 個，合計只有 1,176 列、34,847 bytes。</text>
+  <text class="note" x="34" y="294">扣掉它：容器數 453／464／448（node3 反而最少）；列數差 330,934（0.090%）、used_bytes 差 2,383,065（0.060%）。</text>
+  <text class="note" x="34" y="316">結論：「container 數不均」不是資料 skew；這個叢集的資料分佈在 0.1% 以內。</text>
+
+  <text class="foot" x="20" y="354">lab 對照（testdb 單節點、3 張各 200,000 列）：uniform／skewed／single 都是 1 個 container、600,513–600,560 bytes；</text>
+  <text class="foot" x="20" y="374">distinct hash 為 200,000／8／1。單節點重現不了每節點分佈；eondb 全程唯讀。來源：v_monitor.storage_containers、v_catalog.shards。</text>
+</svg>

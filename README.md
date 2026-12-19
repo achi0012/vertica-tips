@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 61 篇中文文章，均有對應英文版。
+目前共 62 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -85,6 +85,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了](/_posts/2026-12-15-vertica-eon-epoch-grooming.md)
 - [EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔](/_posts/2026-12-16-vertica-eon-rebalance-resharding.md)
 - [Vertica Join 策略解讀：什麼時候廣播、什麼時候分段、EXPLAIN 上哪裡看](/_posts/2026-12-19-vertica-join-strategies-explain.md)
+- [Vertica 資料傾斜診斷：每節點 470／482／496 個 container，差距算不算 skew](/_posts/2026-12-20-vertica-data-skew-diagnosis.md)
 
 ### English Versions
 
@@ -145,6 +146,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Epochs and Grooming in EON: Why Only One Epoch Remains](/_en/2026-12-15-vertica-eon-epoch-grooming.md)
 - [Rebalance and Resharding in EON: Moving Shards, Not Data Files](/_en/2026-12-16-vertica-eon-rebalance-resharding.md)
 - [Vertica Join Strategies: When It Broadcasts, When It Segments, and Where to See It in EXPLAIN](/_en/2026-12-19-vertica-join-strategies-explain.md)
+- [Diagnosing Data Skew in Vertica: 470, 482, 496 Containers per Node — Is That Skew?](/_en/2026-12-20-vertica-data-skew-diagnosis.md)
 
 ## 本機開發
 
