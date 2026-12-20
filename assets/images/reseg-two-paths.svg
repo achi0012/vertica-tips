@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="500" viewBox="0 0 820 500" role="img" aria-label="改 segmentation 的兩條重建路：路徑 A 新 projection 加 REFRESH 合計 594.7 ms，路徑 B 新表加 INSERT SELECT 合計 367.3 ms（500,000 列實測）">
+  <style>
+    .title { font: 700 18px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .subtitle { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .head { font: 700 14px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; }
+    .headnote { font: 400 12px "SFMono-Regular", Menlo, Consolas, monospace; fill: #5b6673; }
+    .step { font: 700 12px "SFMono-Regular", Menlo, Consolas, monospace; fill: #1f2328; }
+    .detail { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #5b6673; }
+    .foot { font: 400 12px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #3d4753; }
+  </style>
+
+  <rect x="0" y="0" width="820" height="500" fill="#ffffff"/>
+
+  <text class="title" x="20" y="30">改 segmentation 的兩條重建路：500,000 列的實測時間</text>
+  <text class="subtitle" x="20" y="52">testdb · v25.4.0-0 · 單節點 · 舊投影 6,569,815 bytes → 新投影 8,001,995 bytes（+21.8%）</text>
+
+  <!-- 路徑 A 標頭 -->
+  <rect x="20" y="68" width="380" height="30" rx="6" fill="#eef4fb" stroke="#c8d8ea"/>
+  <text class="head" x="32" y="88">路徑 A：新 projection + REFRESH</text>
+  <text class="headnote" x="388" y="88" text-anchor="end">594.7 ms</text>
+
+  <!-- 路徑 A 步驟 -->
+  <rect x="20" y="108" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="32" y="127">1. CREATE PROJECTION · 6.5 ms</text>
+  <text class="detail" x="32" y="145">WARNING 4468 · is_up_to_date=f · 0 bytes</text>
+
+  <rect x="20" y="162" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="32" y="181">2. REFRESH('table') · 588.2 ms</text>
+  <text class="detail" x="32" y="199">scratch · 500,000 列 · 8,001,995 bytes</text>
+
+  <rect x="20" y="216" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="32" y="235">3. ANALYZE_STATISTICS</text>
+  <text class="detail" x="32" y="253">Cost 2K→263，優化器才改選新投影</text>
+
+  <rect x="20" y="270" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="32" y="289">4. RENAME ×2 · 7.9 + 3.0 ms</text>
+  <text class="detail" x="32" y="307">舊→events_old，新→events_super</text>
+
+  <rect x="20" y="324" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="32" y="343">5. MAKE_AHM_NOW() · 17.8 ms</text>
+  <text class="detail" x="32" y="361">AHM 2736018 → 2736086（全域）</text>
+
+  <rect x="20" y="378" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="32" y="397">6. DROP PROJECTION · 34.1 ms</text>
+  <text class="detail" x="32" y="415">不做第 5 步會 ERROR 4470</text>
+
+  <!-- 路徑 B 標頭 -->
+  <rect x="420" y="68" width="380" height="30" rx="6" fill="#eef7f0" stroke="#c6e0cd"/>
+  <text class="head" x="432" y="88">路徑 B：新表 + INSERT SELECT</text>
+  <text class="headnote" x="788" y="88" text-anchor="end">367.3 ms</text>
+
+  <!-- 路徑 B 步驟 -->
+  <rect x="420" y="108" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="432" y="127">1. CREATE TABLE · 6.4 ms</text>
+  <text class="detail" x="432" y="145">新表，欄位定義與原表相同</text>
+
+  <rect x="420" y="162" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="432" y="181">2. CREATE PROJECTION · 33.1 ms</text>
+  <text class="detail" x="432" y="199">SEGMENTED BY hash(user_id)</text>
+
+  <rect x="420" y="216" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="432" y="235">3. INSERT SELECT · 326.6 ms</text>
+  <text class="detail" x="432" y="253">500,000 列 · 7,998,715 bytes</text>
+
+  <rect x="420" y="270" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="432" y="289">4. RENAME TABLE ×2 · 5.9 + 4.3 ms</text>
+  <text class="detail" x="432" y="307">投影跟著改名，統計不會跟著</text>
+
+  <rect x="420" y="324" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="432" y="343">5. ANALYZE_STATISTICS</text>
+  <text class="detail" x="432" y="361">EXPLAIN 標示 (NO STATISTICS)</text>
+
+  <rect x="420" y="378" width="380" height="46" rx="6" fill="#fbfcfd" stroke="#d8dde3"/>
+  <text class="step" x="432" y="397">6. DROP TABLE … CASCADE · 48.5 ms</text>
+  <text class="detail" x="432" y="415">不加 CASCADE → ERROR 3128</text>
+
+  <text class="foot" x="20" y="452">2,000,000 列：路徑 A 1,982.0 ms／路徑 B 2,111.8 ms；單節點沒有跨節點搬移，叢集成本未實測</text>
+  <text class="foot" x="20" y="474">重建期間：23 次查詢中位數 15.9 ms（最大 261.1 ms）；18 次寫入中位數 15.5 ms（最大 23.4 ms）</text>
+</svg>
