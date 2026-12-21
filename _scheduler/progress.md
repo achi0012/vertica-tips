@@ -1,13 +1,13 @@
 # 文章產線進度
 
 > 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`、`_scheduler/vertica-series-4.json`、`_scheduler/vertica-series-5.json`。
-> 更新時間：2026-12-21 05:09（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
+> 更新時間：2026-12-22 05:11（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
 
 排程：每天 05:00 產下一篇（中英文各一），完成後 commit + push；週日 20:00 另檢查官方公告。
 
-**總進度：43/53**，剩 10 篇。
+**總進度：44/53**，剩 9 篇。
 
-下一篇：**Vertica Sequence 與 IDENTITY：叢集上的自動遞增為什麼會跳號**（vertica-sequence-identity-pitfalls，預計 2026-12-22）
+下一篇：**Vertica Optimizer 開關與 Hint 實戰：把查詢計畫調成你要的樣子**（vertica-optimizer-hints-toggles，預計 2026-12-23）
 
 
 ## vertica-tips-8-articles（8/8）
@@ -72,14 +72,14 @@
 | 11 | [EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-epoch-grooming/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-epoch-grooming/) | 2026-12-15 | ✅ |
 | 12 | [EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-rebalance-resharding/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-rebalance-resharding/) | 2026-12-16 | ✅ |
 
-## vertica-series-5（3/13）
+## vertica-series-5（4/13）
 
 | # | 中文標題 | English | 日期 | 狀態 |
 |---|---|---|---|---|
 | 1 | [Vertica Join 策略解讀：什麼時候廣播、什麼時候分段、EXPLAIN 上哪裡看](https://achi0012.github.io/vertica-tips/2026/12/vertica-join-strategies-explain/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-join-strategies-explain/) | 2026-12-19 | ✅ |
 | 2 | [Vertica 資料傾斜診斷：每節點 470／482／496 個 container，差距算不算 skew](https://achi0012.github.io/vertica-tips/2026/12/vertica-data-skew-diagnosis/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-data-skew-diagnosis/) | 2026-12-20 | ✅ |
 | 3 | [Vertica Resegmentation 實戰：改 segmentation 要付多少代價](https://achi0012.github.io/vertica-tips/2026/12/vertica-resegmentation-cost/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-resegmentation-cost/) | 2026-12-21 | ✅ |
-| 4 | Vertica Sequence 與 IDENTITY：叢集上的自動遞增為什麼會跳號 | — | 預計 12-22 | ⬜ |
+| 4 | [Vertica Sequence 與 IDENTITY：叢集上的自動遞增為什麼會跳號](https://achi0012.github.io/vertica-tips/2026/12/vertica-sequence-identity-pitfalls/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-sequence-identity-pitfalls/) | 2026-12-22 | ✅ |
 | 5 | Vertica Optimizer 開關與 Hint 實戰：把查詢計畫調成你要的樣子 | — | 預計 12-23 | ⬜ |
 | 6 | Vertica 查詢記憶體超限：work area、maxquerymemorysize 與錯誤訊息怎麼讀 | — | 預計 12-24 | ⬜ |
 | 7 | Vertica 效能基準怎麼量才可信：warmup、中位數、冷熱 cache 與五個陷阱 | — | 預計 12-25 | ⬜ |

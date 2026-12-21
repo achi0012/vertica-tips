@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 63 篇中文文章，均有對應英文版。
+目前共 64 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -87,6 +87,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica Join 策略解讀：什麼時候廣播、什麼時候分段、EXPLAIN 上哪裡看](/_posts/2026-12-19-vertica-join-strategies-explain.md)
 - [Vertica 資料傾斜診斷：每節點 470／482／496 個 container，差距算不算 skew](/_posts/2026-12-20-vertica-data-skew-diagnosis.md)
 - [Vertica Resegmentation 實戰：改 segmentation 要付多少代價](/_posts/2026-12-21-vertica-resegmentation-cost.md)
+- [Vertica Sequence 與 IDENTITY：叢集上的自動遞增為什麼會跳號](/_posts/2026-12-22-vertica-sequence-identity-pitfalls.md)
 
 ### English Versions
 
@@ -149,6 +150,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica Join Strategies: When It Broadcasts, When It Segments, and Where to See It in EXPLAIN](/_en/2026-12-19-vertica-join-strategies-explain.md)
 - [Diagnosing Data Skew in Vertica: 470, 482, 496 Containers per Node — Is That Skew?](/_en/2026-12-20-vertica-data-skew-diagnosis.md)
 - [Resegmentation in Practice: What Changing Segmentation Actually Costs](/_en/2026-12-21-vertica-resegmentation-cost.md)
+- [Sequences and IDENTITY in Vertica: Why Auto-increment Gaps Happen on a Cluster](/_en/2026-12-22-vertica-sequence-identity-pitfalls.md)
 
 ## 本機開發
 
