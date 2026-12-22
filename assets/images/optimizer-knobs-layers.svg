@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 486" width="820" height="486" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+  <rect width="820" height="486" fill="#ffffff"/>
+  <text x="24" y="38" font-size="19" font-weight="700" fill="#0f172a">優化器三層旋鈕：先看作用半徑，再決定要不要調</text>
+  <text x="24" y="62" font-size="13" fill="#475569">testdb v25.4.0-0 · 單節點 · article_lab_opt 實測（2026-12-23）</text>
+
+  <rect x="24" y="84" width="772" height="100" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="110" font-size="15" font-weight="700" fill="#0f172a">① SQL hint：只影響這一條查詢</text>
+  <text x="776" y="110" font-size="12" fill="#64748b" text-anchor="end">不改 session、不改參數</text>
+  <text x="44" y="138" font-size="13" fill="#334155">SKIP_STATISTICS：join 的 Rows 200K → 10K、Cost 656 → 1K（STATISTICS SKIPPED）</text>
+  <text x="44" y="162" font-size="13" fill="#334155">SYNTACTIC_JOIN + JTYPE(H)：MERGEJOIN（564）→ JOIN HASH（568），中位數 16.962 → 17.928 ms</text>
+
+  <rect x="24" y="196" width="772" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="222" font-size="15" font-weight="700" fill="#0f172a">② Session 參數：ALTER SESSION SET ...（連線結束即失效）</text>
+  <text x="776" y="222" font-size="12" fill="#64748b" text-anchor="end">新 session 回到預設值</text>
+  <text x="44" y="250" font-size="13" fill="#334155">DisableRangeJoin=1：JOIN (RANGE JOIN) → JOIN HASH；中位數 28.462 → 29.077 ms</text>
+  <text x="44" y="274" font-size="13" fill="#334155">DisableJoinCardCapping=1：4-way self join 的 Rows 200K → 200B、Cost 4K → 158M（僅 EXPLAIN）</text>
+  <text x="44" y="298" font-size="13" fill="#334155">EnableAggressiveParallelJoins=0：單節點計畫相同；中位數 52.202 → 51.982 ms</text>
+
+  <rect x="24" y="330" width="772" height="86" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="44" y="356" font-size="15" font-weight="700" fill="#14532d">③ 根因：統計與投影（持久有效）</text>
+  <text x="44" y="384" font-size="13" fill="#166534">ANALYZE_STATISTICS：CTAS 表 Rows 10K → 200K、join Cost 632 → 656（實際 200,000 列）</text>
+
+  <rect x="24" y="430" width="772" height="38" rx="8" fill="#0f172a"/>
+  <text x="40" y="454" font-size="13" fill="#ffffff">DisableFlattenSubqueryBelowOuterJoins 只允許 NODE / DATABASE；ALTER SESSION SET 回 ROLLBACK 9389</text>
+</svg>
