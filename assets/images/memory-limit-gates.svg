@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 596" width="820" height="596" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+  <rect width="820" height="596" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="700" fill="#0f172a">查詢記憶體四道閘門：錯誤訊息在哪一關出現</text>
+  <text x="24" y="60" font-size="12.5" fill="#475569">testdb v25.4.0-0 · 單節點 · article_lab_mem 實測（2026-12-24）</text>
+
+  <rect x="20" y="78" width="780" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="44" cy="130" r="15" fill="#0f172a"/>
+  <text x="44" y="135" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="72" y="103" font-size="14" font-weight="700" fill="#0f172a">① 預算：min(MEMORYSIZE, 0.95 × MAXMEMORYSIZE) ÷ PLANNEDCONCURRENCY，再套 MAXQUERYMEMORYSIZE</text>
+  <text x="72" y="128" font-size="13" fill="#334155">lab（MAXMEMORYSIZE 256M／MAXQUERYMEMORYSIZE 200M／PLANNEDCONCURRENCY 1）→ query_budget 204,800 KB</text>
+  <text x="72" y="152" font-size="13" fill="#334155">general 0.95 × 25,591,509 ÷ 4 = 6,077,983 KB；自訂池 MEMORYSIZE 128M 讓 general 少 131,072 KB</text>
+
+  <rect x="20" y="192" width="780" height="104" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <circle cx="44" cy="244" r="15" fill="#991b1b"/>
+  <text x="44" y="249" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="72" y="217" font-size="14" font-weight="700" fill="#7f1d1d">② 入池檢查：minimal memory 77,262 KB（100k 列 × ~1 KB 全排序）</text>
+  <text x="72" y="242" font-size="13" fill="#7f1d1d">MAXMEMORYSIZE 65,536 KB → ERROR 3587 Request Too Large：Requested = 77262, Free = 65536</text>
+  <text x="72" y="266" font-size="13" fill="#7f1d1d">MAXQUERYMEMORYSIZE 65,536 KB → ERROR 8722：minimal 77262 exceeds query cap 65536 KB</text>
+
+  <rect x="20" y="306" width="780" height="104" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <circle cx="44" cy="358" r="15" fill="#92400e"/>
+  <text x="44" y="363" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="72" y="331" font-size="14" font-weight="700" fill="#78350f">③ 併發閘門：MAXCONCURRENCY 1、QUEUETIMEOUT 1s（1M 列排序執行 2.2 s）</text>
+  <text x="72" y="356" font-size="13" fill="#78350f">v_monitor.resource_queues：position_in_queue = 1、memory_requested_kb = 8,227</text>
+  <text x="72" y="380" font-size="13" fill="#78350f">等 1.0 s → ERROR 3587 Queries Exceeded：Requested = 1, Free = 0（Limit = 1, Used = 1）</text>
+
+  <rect x="20" y="420" width="780" height="104" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <circle cx="44" cy="472" r="15" fill="#166534"/>
+  <text x="44" y="477" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="72" y="445" font-size="14" font-weight="700" fill="#14532d">④ 時間閘門：RUNTIMECAP 1s → ERROR 3326；通過的 1M 列排序 2.411 s</text>
+  <text x="72" y="470" font-size="13" fill="#166534">通過：query_requests.memory_acquired_mb = 200、resource_acquisitions.memory_inuse_kb = 204,800</text>
+  <text x="72" y="494" font-size="13" fill="#166534">失敗：3587／8722 耗時 2–3 ms、success = f、error_count = 1；3326 與逾時也留 success = f</text>
+
+  <rect x="20" y="540" width="780" height="40" rx="8" fill="#0f172a"/>
+  <text x="38" y="565" font-size="12.5" fill="#ffffff">同一條 SQL 加 LIMIT 1 → SORT [TOPK] 在 64M 池成功；包成 count(*) 才是 77,262 KB 全排序</text>
+</svg>
