@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei','WenQuanYi Zen Hei',sans-serif">
+  <rect width="820" height="400" fill="#ffffff"/>
+  <text x="24" y="34" font-size="19" font-weight="700" fill="#0f172a">同一條查詢連跑 5 次：第 1 次 2,156.2 ms，中位數 505.3 ms</text>
+  <text x="24" y="58" font-size="12.5" fill="#475569">testdb v25.4.0-0 · 單節點 · bench_big2（1,000,000 列、237.8 MB）· sum(length(payload))（2026-12-27）</text>
+
+  <!-- grid lines: baseline y=322, 0..2400 ms over 226 px -->
+  <line x1="96" y1="322" x2="790" y2="322" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="96" y1="274.9" x2="790" y2="274.9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="96" y1="227.8" x2="790" y2="227.8" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="96" y1="180.7" x2="790" y2="180.7" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="96" y1="133.7" x2="790" y2="133.7" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="88" y="326" font-size="12" fill="#64748b" text-anchor="end">0</text>
+  <text x="88" y="279" font-size="12" fill="#64748b" text-anchor="end">500</text>
+  <text x="88" y="232" font-size="12" fill="#64748b" text-anchor="end">1,000</text>
+  <text x="88" y="185" font-size="12" fill="#64748b" text-anchor="end">1,500</text>
+  <text x="88" y="138" font-size="12" fill="#64748b" text-anchor="end">2,000</text>
+  <text x="88" y="98" font-size="12" fill="#64748b" text-anchor="end">ms</text>
+
+  <!-- bars: run 1..5, bar width 60, spacing 138.8 -->
+  <rect x="135.4" y="119.0" width="60" height="203.0" rx="2" fill="#dc2626"/>
+  <rect x="274.2" y="274.4" width="60" height="47.6" rx="2" fill="#94a3b8"/>
+  <rect x="413.0" y="274.5" width="60" height="47.5" rx="2" fill="#94a3b8"/>
+  <rect x="551.8" y="274.5" width="60" height="47.5" rx="2" fill="#94a3b8"/>
+  <rect x="690.6" y="274.3" width="60" height="47.7" rx="2" fill="#94a3b8"/>
+
+  <!-- median line 505.3 ms -->
+  <line x1="96" y1="274.4" x2="790" y2="274.4" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="7 5"/>
+
+  <!-- annotation block -->
+  <text x="330" y="126" font-size="14" font-weight="700" fill="#b91c1c">第 1 次 2,156.2 ms（CTAS 剛完成後）</text>
+  <text x="330" y="151" font-size="13" fill="#334155">第 2–5 次：504.2–506.1 ms</text>
+  <text x="330" y="174" font-size="13" fill="#334155">5 次中位數 505.3 ms（虛線）</text>
+  <text x="330" y="197" font-size="13" fill="#334155">5 次平均 835.3 ms，被第 1 次拉高 65%</text>
+  <text x="330" y="222" font-size="13" fill="#64748b">另兩次重現：2,210.5 → 508.6／454.0</text>
+  <text x="330" y="244" font-size="13" fill="#64748b">　　　　　　2,180.8 → 452.8</text>
+
+  <!-- x tick labels -->
+  <text x="165.4" y="340" font-size="12" fill="#475569" text-anchor="middle">1</text>
+  <text x="304.2" y="340" font-size="12" fill="#475569" text-anchor="middle">2</text>
+  <text x="443.0" y="340" font-size="12" fill="#475569" text-anchor="middle">3</text>
+  <text x="581.8" y="340" font-size="12" fill="#475569" text-anchor="middle">4</text>
+  <text x="720.6" y="340" font-size="12" fill="#475569" text-anchor="middle">5</text>
+  <text x="443" y="362" font-size="12" fill="#64748b" text-anchor="middle">第幾次執行</text>
+
+  <rect x="20" y="372" width="780" height="24" rx="6" fill="#0f172a"/>
+  <text x="34" y="389" font-size="12" fill="#ffffff">CTAS 完成時資料已在 ROS（1 container、237,781,124 bytes），tuple mover 沒有介入；慢的是第一次查詢本身的暖機。</text>
+</svg>

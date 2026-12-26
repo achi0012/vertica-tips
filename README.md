@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 66 篇中文文章，均有對應英文版。
+目前共 67 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -90,6 +90,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica Sequence 與 IDENTITY：叢集上的自動遞增為什麼會跳號](/_posts/2026-12-22-vertica-sequence-identity-pitfalls.md)
 - [Vertica Optimizer 開關與 Hint 實戰：把查詢計畫調成你要的樣子](/_posts/2026-12-23-vertica-optimizer-hints-toggles.md)
 - [Vertica 查詢記憶體超限：work area、maxquerymemorysize 與錯誤訊息怎麼讀](/_posts/2026-12-24-vertica-query-memory-limits.md)
+- [Vertica 效能基準怎麼量才可信：warmup、中位數、冷熱 cache 與五個陷阱](/_posts/2026-12-27-vertica-benchmark-methodology.md)
 
 ### English Versions
 
@@ -155,6 +156,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Sequences and IDENTITY in Vertica: Why Auto-increment Gaps Happen on a Cluster](/_en/2026-12-22-vertica-sequence-identity-pitfalls.md)
 - [Optimizer Toggles and Hints in Vertica: Steering the Plan Where You Want It](/_en/2026-12-23-vertica-optimizer-hints-toggles.md)
 - [Query Memory Exhausted in Vertica: Work Area, maxquerymemorysize, and How to Read the Error](/_en/2026-12-24-vertica-query-memory-limits.md)
+- [Making Vertica Benchmarks Trustworthy: Warm-up, Median, Cold vs Warm Cache, and Five Traps](/_en/2026-12-27-vertica-benchmark-methodology.md)
 
 ## 本機開發
 
