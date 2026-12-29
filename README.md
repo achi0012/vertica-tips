@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 69 篇中文文章，均有對應英文版。
+目前共 70 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -93,6 +93,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica 效能基準怎麼量才可信：warmup、中位數、冷熱 cache 與五個陷阱](/_posts/2026-12-27-vertica-benchmark-methodology.md)
 - [Vertica 查詢歷史稽核：query_requests 43.1 萬列裡找「昨晚誰在跑什麼」](/_posts/2026-12-28-vertica-query-history-audit.md)
 - [Vertica 連線池與重試：EON 三入口、逾時與斷線下的正確姿勢](/_posts/2026-12-29-vertica-connection-pool-retry.md)
+- [Vertica 資料磁碟加密（at-rest）與金鑰管理：能開到什麼程度](/_posts/2026-12-30-vertica-disk-encryption-at-rest.md)
 
 ### English Versions
 
@@ -161,6 +162,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Making Vertica Benchmarks Trustworthy: Warm-up, Median, Cold vs Warm Cache, and Five Traps](/_en/2026-12-27-vertica-benchmark-methodology.md)
 - [Auditing Query History in Vertica: Finding Last Night's Runaways in 431,183 Rows](/_en/2026-12-28-vertica-query-history-audit.md)
 - [Connection Pooling and Retries in Vertica: Three EON Endpoints, Timeouts, and Failover](/_en/2026-12-29-vertica-connection-pool-retry.md)
+- [Data-at-Rest Encryption in Vertica and Key Management: How Far Can It Go?](/_en/2026-12-30-vertica-disk-encryption-at-rest.md)
 
 ## 本機開發
 

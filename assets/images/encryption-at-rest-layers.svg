@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 456" width="780" height="456" role="img" aria-label="Vertica 25.4 at-rest encryption coverage and measured status on testdb">
+  <rect width="780" height="456" fill="#0d1117"/>
+  <text x="24" y="34" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#e6edf3">Vertica 25.4 的 at-rest 加密：四層覆蓋與本機實查</text>
+  <text x="24" y="58" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#8b949e">testdb 實查：TLS 全 DISABLE、Spread 未啟用、金鑰表 0 筆、OS 磁碟無 LUKS</text>
+
+  <g>
+    <rect x="24" y="82" width="732" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle cx="726" cy="105" r="5" fill="#f85149"/>
+    <text x="42" y="110" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="15" font-weight="600" fill="#e6edf3">① 傳輸層：client ↔ node、node ↔ node</text>
+    <text x="42" y="131" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#f85149">server TLS DISABLE、data_channel DISABLE、EncryptSpreadComm 空</text>
+  </g>
+
+  <g>
+    <rect x="24" y="156" width="732" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle cx="726" cy="179" r="5" fill="#f85149"/>
+    <text x="42" y="184" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="15" font-weight="600" fill="#e6edf3">② 節點磁碟：catalog / data / temp</text>
+    <text x="42" y="205" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#f85149">ext4 直掛 /dev/sda2，無 LUKS；/etc/crypttab 只有註解表頭</text>
+  </g>
+
+  <g>
+    <rect x="24" y="230" width="732" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle cx="726" cy="253" r="5" fill="#d29922"/>
+    <text x="42" y="258" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="15" font-weight="600" fill="#e6edf3">③ 遠端儲存：EON communal / S3 備份（文件導向）</text>
+    <text x="42" y="279" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#d29922">S3ServerSideEncryption 為空；vbr cloud_storage_encrypt_at_rest 未設</text>
+  </g>
+
+  <g>
+    <rect x="24" y="304" width="732" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle cx="726" cy="327" r="5" fill="#f85149"/>
+    <text x="42" y="332" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="15" font-weight="600" fill="#e6edf3">④ 欄位層：Voltage SecureData / AES UDF</text>
+    <text x="42" y="353" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#f85149">9 個 Voltage、28 個 AES 函式存在，呼叫失敗（ERROR 2929 / 2858）</text>
+  </g>
+
+  <text x="24" y="400" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#e6edf3">磁碟用量 704,296 MB、剩 21%；563 個組態參數中，0 個是內建 at-rest 加密開關</text>
+  <text x="24" y="424" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="11.5" fill="#8b949e">來源：v_monitor.configuration_parameters、vs_tls_configurations、disk_storage、storage_locations、lsblk</text>
+</svg>
