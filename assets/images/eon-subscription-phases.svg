@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 456" width="800" height="456" role="img" aria-label="EON node subscription change phases measured on eondb: state transitions in catalog_subscription_changes and four CREATE SUBSCRIPTION phases totaling 14.618 ms">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+  <rect width="800" height="456" fill="#0d1117"/>
+  <text x="24" y="34" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#e6edf3">EON node subscription 變更：31 筆 phase 與 6 筆訂閱</text>
+  <text x="24" y="58" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#8b949e">eondb 實查（2026-12-31）：3 節點 · 4 shard · 6 筆 ACTIVE；31 筆 phase 全在 2026-11-09</text>
+
+  <!-- Panel A: state flow -->
+  <text x="24" y="92" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">① 狀態流程（catalog_subscription_changes，31 列）</text>
+
+  <g font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif">
+    <rect x="24" y="106" width="128" height="46" rx="6" fill="#161b22" stroke="#30363d"/>
+    <text x="88" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#e6edf3">PENDING</text>
+    <text x="88" y="142" text-anchor="middle" font-size="12" fill="#8b949e">新增 6 筆</text>
+
+    <rect x="178" y="106" width="128" height="46" rx="6" fill="#161b22" stroke="#30363d"/>
+    <text x="242" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#e6edf3">PASSIVE</text>
+    <text x="242" y="142" text-anchor="middle" font-size="12" fill="#8b949e">6 筆進入</text>
+
+    <rect x="332" y="106" width="128" height="46" rx="6" fill="#161b22" stroke="#388bfd"/>
+    <text x="396" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#e6edf3">ACTIVE</text>
+    <text x="396" y="142" text-anchor="middle" font-size="12" fill="#388bfd">現況 6 筆</text>
+
+    <rect x="486" y="106" width="128" height="46" rx="6" fill="#161b22" stroke="#30363d"/>
+    <text x="550" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#e6edf3">REMOVING</text>
+    <text x="550" y="142" text-anchor="middle" font-size="12" fill="#8b949e">4 筆進入</text>
+
+    <rect x="640" y="106" width="128" height="46" rx="6" fill="#161b22" stroke="#30363d" stroke-dasharray="4 3"/>
+    <text x="704" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#e6edf3">（無）</text>
+    <text x="704" y="142" text-anchor="middle" font-size="12" fill="#8b949e">4 筆移除</text>
+
+    <line x1="154" y1="129" x2="174" y2="129" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="165" y="121" text-anchor="middle" font-size="12" fill="#e6edf3">6</text>
+    <line x1="308" y1="129" x2="328" y2="129" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="319" y="121" text-anchor="middle" font-size="12" fill="#e6edf3">6</text>
+    <line x1="462" y1="129" x2="482" y2="129" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="473" y="121" text-anchor="middle" font-size="12" fill="#e6edf3">6</text>
+    <line x1="616" y1="129" x2="636" y2="129" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="627" y="121" text-anchor="middle" font-size="12" fill="#e6edf3">4</text>
+
+    <text x="24" y="174" font-size="12" fill="#8b949e">另有 ACTIVE→ACTIVE 4 筆（primary 轉換）、REMOVING→REMOVING 1 筆；catalog version 6 → 873（12 個版本）</text>
+  </g>
+
+  <!-- Panel B: create phases -->
+  <text x="24" y="206" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">② CREATE SUBSCRIPTION：6 筆訂閱 × 4 phase，整批 14.618 ms（6 筆並行）</text>
+
+  <g font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif">
+    <text x="24" y="244" font-size="12.5" fill="#e6edf3">COLLECT SHARD METADATA</text>
+    <rect x="270" y="230" width="74" height="20" rx="4" fill="#388bfd"/>
+    <text x="354" y="244" font-size="12.5" fill="#e6edf3">1.35 ms · 1.339–1.356</text>
+
+    <text x="24" y="278" font-size="12.5" fill="#e6edf3">COLLECT SHARD METADATA WITH LOCK</text>
+    <rect x="270" y="264" width="330" height="20" rx="4" fill="#d29922"/>
+    <text x="610" y="278" font-size="12.5" fill="#e6edf3">6.026 ms · 6.014–6.033</text>
+
+    <text x="24" y="312" font-size="12.5" fill="#e6edf3">INSTALL SHARD METADATA SMALL</text>
+    <rect x="270" y="298" width="161" height="20" rx="4" fill="#388bfd"/>
+    <text x="441" y="312" font-size="12.5" fill="#e6edf3">2.935 ms · 2.924–2.941</text>
+
+    <text x="24" y="346" font-size="12.5" fill="#e6edf3">COMMIT</text>
+    <rect x="270" y="332" width="231" height="20" rx="4" fill="#388bfd"/>
+    <text x="511" y="346" font-size="12.5" fill="#e6edf3">4.23 ms · 4.106–4.281</text>
+
+    <line x1="270" y1="364" x2="600" y2="364" stroke="#30363d" stroke-width="1"/>
+    <text x="270" y="384" font-size="12" fill="#8b949e">時間軸依平均耗時比例；6 筆訂閱在每個 phase 同一時間開始</text>
+
+    <text x="24" y="410" font-size="12.5" fill="#e6edf3">每筆 new_content_size 68,195 bytes；31 筆全部 SUCCESS、retried=0、phase_limit_reached=false</text>
+    <text x="24" y="432" font-size="12" fill="#8b949e">另有 4 筆 drop subscription（0.016–0.040 ms）與 3 筆 drop object（start_time 為 2000-01-01 哨兵值）</text>
+  </g>
+</svg>
