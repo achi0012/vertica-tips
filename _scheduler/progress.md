@@ -1,13 +1,13 @@
 # 文章產線進度
 
 > 自動產生，請勿手改。來源：`_scheduler/vertica-series.json`、`_scheduler/vertica-eon-series.json`、`_scheduler/vertica-series-3.json`、`_scheduler/vertica-series-4.json`、`_scheduler/vertica-series-5.json`。
-> 更新時間：2026-12-31 05:09（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
+> 更新時間：2027-01-01 05:07（Asia/Taipei）· 產生指令：`/usr/bin/python3 tools/build_progress.py`
 
 排程：每天 05:00 產下一篇（中英文各一），完成後 commit + push；週日 20:00 另檢查官方公告。
 
-**總進度：51/53**，剩 2 篇。
+**總進度：52/53**，剩 1 篇。
 
-下一篇：**EON 的 K-Safe=0 風險評估：三節點、四 shard、壞一台會怎樣**（vertica-eon-ksafe-risk，預計 2027-01-01）
+下一篇：**EON 的 communal 清理與截斷狀態：為什麼 communal_cleanup_records 是 0 筆**（vertica-eon-communal-cleanup-truncation，預計 2027-01-02）
 
 
 ## vertica-tips-8-articles（8/8）
@@ -72,7 +72,7 @@
 | 11 | [EON 的 Epoch 與 grooming：為什麼只剩 1 筆 epoch，舊資料去哪了](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-epoch-grooming/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-epoch-grooming/) | 2026-12-15 | ✅ |
 | 12 | [EON 的 rebalance 與 resharding：搬的是 shard，不是資料檔](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-rebalance-resharding/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-rebalance-resharding/) | 2026-12-16 | ✅ |
 
-## vertica-series-5（11/13）
+## vertica-series-5（12/13）
 
 | # | 中文標題 | English | 日期 | 狀態 |
 |---|---|---|---|---|
@@ -87,5 +87,5 @@
 | 9 | [Vertica 連線池與重試：EON 三入口、逾時與斷線下的正確姿勢](https://achi0012.github.io/vertica-tips/2026/12/vertica-connection-pool-retry/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-connection-pool-retry/) | 2026-12-29 | ✅ |
 | 10 | [Vertica 資料磁碟加密（at-rest）與金鑰管理：能開到什麼程度](https://achi0012.github.io/vertica-tips/2026/12/vertica-disk-encryption-at-rest/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-disk-encryption-at-rest/) | 2026-12-30 | ✅ |
 | 11 | [EON 的 node subscription 變更階段：31 筆 phase 紀錄在說什麼](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-node-subscription-phases/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-node-subscription-phases/) | 2026-12-31 | ✅ |
-| 12 | EON 的 K-Safe=0 風險評估：三節點、四 shard、壞一台會怎樣 | — | 預計 01-01 | ⬜ |
+| 12 | [EON 的 K-Safe=0 風險評估：三節點、四 shard、壞一台會怎樣](https://achi0012.github.io/vertica-tips/2026/12/vertica-eon-ksafe-risk/) | [EN](https://achi0012.github.io/vertica-tips/en/2026/12/vertica-eon-ksafe-risk/) | 2027-01-01 | ✅ |
 | 13 | EON 的 communal 清理與截斷狀態：為什麼 communal_cleanup_records 是 0 筆 | — | 預計 01-02 | ⬜ |

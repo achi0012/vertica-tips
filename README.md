@@ -9,7 +9,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 
 ## 文章列表
 
-目前共 71 篇中文文章，均有對應英文版。
+目前共 72 篇中文文章，均有對應英文版。
 
 ### 資料載入與外部表
 
@@ -95,6 +95,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Vertica 連線池與重試：EON 三入口、逾時與斷線下的正確姿勢](/_posts/2026-12-29-vertica-connection-pool-retry.md)
 - [Vertica 資料磁碟加密（at-rest）與金鑰管理：能開到什麼程度](/_posts/2026-12-30-vertica-disk-encryption-at-rest.md)
 - [EON 的 node subscription 變更階段：31 筆 phase 紀錄在說什麼](/_posts/2026-12-31-vertica-eon-node-subscription-phases.md)
+- [EON 的 K-Safe=0 風險評估：三節點、四 shard、壞一台會怎樣](/_posts/2027-01-01-vertica-eon-ksafe-risk.md)
 
 ### English Versions
 
@@ -165,6 +166,7 @@ Vertica 資料庫技術筆記與最佳實踐。
 - [Connection Pooling and Retries in Vertica: Three EON Endpoints, Timeouts, and Failover](/_en/2026-12-29-vertica-connection-pool-retry.md)
 - [Data-at-Rest Encryption in Vertica and Key Management: How Far Can It Go?](/_en/2026-12-30-vertica-disk-encryption-at-rest.md)
 - [EON Node Subscription Change Phases: What 31 Phase Records Mean](/_en/2026-12-31-vertica-eon-node-subscription-phases.md)
+- [Assessing K-Safe=0 Risk in EON: Three Nodes, Four Shards, and One Failure](/_en/2027-01-01-vertica-eon-ksafe-risk.md)
 
 ## 本機開發
 
