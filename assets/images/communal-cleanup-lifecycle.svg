@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="EON communal cleanup and truncation tables on eondb v25.4.0-0, 2027-01-02: communal_cleanup_records 0 rows, depot_fetch_queue 0 rows, catalog_truncation_status 1 row 3755/0, communal_truncation_status query timeout over 60 seconds; local depot 11.99 GB and 1,976 files">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+  </defs>
+  <rect width="800" height="520" fill="#0d1117"/>
+  <text x="20" y="31" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="20" font-weight="700" fill="#e6edf3">EON communal 清理與截斷：四張表在哪裡</text>
+  <text x="20" y="53" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="12.5" fill="#8b949e">2027-01-02 唯讀實查 eondb（Vertica v25.4.0-0）：3 節點 · K-Safe=0 · 4 shard · 本機 depot 11.99 GB</text>
+
+  <text x="20" y="84" font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">① 資料流：depot ⇄ communal（上傳帳本 / fetch 佇列）；reaper 從 communal 刪除過期物件</text>
+
+  <g font-family="-apple-system, 'Noto Sans CJK TC', 'Noto Sans TC', 'WenQuanYi Zen Hei', 'Microsoft JhengHei', sans-serif">
+    <!-- depot -->
+    <rect x="20" y="98" width="232" height="108" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="32" y="120" font-size="13.5" font-weight="700" fill="#e6edf3">本機 depot（快取）</text>
+    <text x="32" y="140" font-size="12" fill="#c9d1d9">1,976 檔 · 1,439 個 oid</text>
+    <text x="32" y="159" font-size="12" fill="#c9d1d9">storage_containers 11.99 GB</text>
+    <text x="32" y="178" font-size="12" fill="#c9d1d9">3 節點上限合計 1,699 GB</text>
+    <text x="32" y="197" font-size="12" fill="#3fb950">使用 0.71%</text>
+
+    <!-- arrows between depot and communal -->
+    <line x1="256" y1="140" x2="274" y2="140" stroke="#8b949e" marker-end="url(#arrow)"/>
+    <line x1="274" y1="164" x2="256" y2="164" stroke="#8b949e" marker-end="url(#arrow)"/>
+
+    <!-- communal -->
+    <rect x="278" y="98" width="232" height="108" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="290" y="120" font-size="13.5" font-weight="700" fill="#e6edf3">communal storage（S3）</text>
+    <text x="290" y="140" font-size="12" fill="#c9d1d9">s3://verticadb/eondb</text>
+    <text x="290" y="159" font-size="12" fill="#c9d1d9">has_catalog = t</text>
+    <text x="290" y="178" font-size="12" fill="#c9d1d9">目前總量：未量測</text>
+    <text x="290" y="197" font-size="12" fill="#c9d1d9">depot_uploads 累計 77.0 GB</text>
+
+    <!-- arrows between communal and query/reaper -->
+    <line x1="514" y1="140" x2="532" y2="140" stroke="#8b949e" marker-end="url(#arrow)"/>
+    <line x1="532" y1="164" x2="514" y2="164" stroke="#8b949e" marker-end="url(#arrow)"/>
+
+    <!-- query / reaper path -->
+    <rect x="536" y="98" width="244" height="108" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="548" y="120" font-size="13.5" font-weight="700" fill="#e6edf3">查詢・刪除路徑</text>
+    <text x="548" y="140" font-size="12" fill="#c9d1d9">缺檔 → depot fetch 佇列</text>
+    <text x="548" y="159" font-size="12" fill="#c9d1d9">過期物件 → reaper（60 秒）</text>
+    <text x="548" y="178" font-size="12" fill="#c9d1d9">洩漏 → CLEAN_COMMUNAL_STORAGE</text>
+    <text x="548" y="197" font-size="12" fill="#c9d1d9">需 superuser（會變更）</text>
+
+    <line x1="20" y1="222" x2="780" y2="222" stroke="#30363d"/>
+    <text x="20" y="247" font-size="13.5" font-weight="600" fill="#e6edf3">② 四張表：2027-01-02 實測結果（系統表欄位以 system_columns 為準）</text>
+
+    <!-- card 1 -->
+    <rect x="20" y="260" width="374" height="92" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="32" y="283" font-size="13" font-weight="700" fill="#e6edf3">v_monitor.communal_cleanup_records</text>
+    <text x="382" y="286" text-anchor="end" font-size="20" font-weight="700" fill="#3fb950">0 列</text>
+    <text x="32" y="304" font-size="12" fill="#c9d1d9">洩漏 communal 檔清單（偵測 → 排入刪除）</text>
+    <text x="32" y="324" font-size="12" fill="#8b949e">5 欄位；queued_for_delete 標記是否已排隊</text>
+
+    <!-- card 2 -->
+    <rect x="406" y="260" width="374" height="92" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="418" y="283" font-size="13" font-weight="700" fill="#e6edf3">v_monitor.depot_fetch_queue</text>
+    <text x="768" y="286" text-anchor="end" font-size="20" font-weight="700" fill="#3fb950">0 列</text>
+    <text x="418" y="304" font-size="12" fill="#c9d1d9">當下等待下載到 depot 的檔案（暫態）</text>
+    <text x="418" y="324" font-size="12" fill="#8b949e">7 欄位；歷史看 depot_fetches（30 筆）</text>
+
+    <!-- card 3 -->
+    <rect x="20" y="366" width="374" height="92" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="32" y="389" font-size="13" font-weight="700" fill="#e6edf3">v_catalog.catalog_truncation_status</text>
+    <text x="382" y="392" text-anchor="end" font-size="18" font-weight="700" fill="#d29922">3755 / 0</text>
+    <text x="32" y="410" font-size="12" fill="#c9d1d9">1 列：current / truncation catalog version</text>
+    <text x="32" y="430" font-size="12" fill="#8b949e">兩值不相等＝依文件定義尚非 up to date</text>
+
+    <!-- card 4 -->
+    <rect x="406" y="366" width="374" height="92" rx="8" fill="#161b22" stroke="#f85149"/>
+    <text x="418" y="389" font-size="13" font-weight="700" fill="#e6edf3">v_monitor.communal_truncation_status</text>
+    <text x="768" y="392" text-anchor="end" font-size="18" font-weight="700" fill="#f85149">查詢超時</text>
+    <text x="418" y="410" font-size="12" fill="#c9d1d9">SELECT（含 count(*)）多次 &gt;60 秒未回</text>
+    <text x="418" y="430" font-size="12" fill="#8b949e">3 個 int 欄位；列數未知，不能說 0 列</text>
+
+    <text x="20" y="486" font-size="12" fill="#8b949e">實查：v_monitor.communal_cleanup_records、depot_fetch_queue、truncated_schemata；v_catalog 的兩張 truncation/sync 表。</text>
+    <text x="20" y="505" font-size="12" fill="#8b949e">未執行 CLEAN_COMMUNAL_STORAGE、FLUSH_REAPER_QUEUE 或 SYNC_CATALOG；完整 SQL 與輸出見文章。</text>
+  </g>
+</svg>
